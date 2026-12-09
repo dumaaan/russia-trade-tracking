@@ -548,8 +548,8 @@
     const cap = document.getElementById("route-caption");
     cap.replaceChildren(
       `In ${yr} the EU sold `, h("b", { text: g(kz, "eu") }), ` of ${state.basket === "all" ? "these goods" : "the selected goods"} to ${kz} and `,
-      h("b", { text: g(kg, "eu") }), ` to ${kg}, while ${kz} reported exporting `, h("b", { text: g(kz, "ru") }), ` of them to Russia and ${kg} `,
-      h("b", { text: g(kg, "ru") }), ". The bands are drawn to scale. Each leg is measured separately, and the second also carries goods from China and elsewhere, so it is not all EU goods in transit.",
+      h("b", { text: g(kg, "eu") }), ` to ${kg}. ${kz} reported `, h("b", { text: g(kz, "ru") }), ` of exports of these goods to Russia, and ${kg} reported `,
+      h("b", { text: g(kg, "ru") }), ". The bands are drawn to scale. The two legs are measured separately. The second leg also includes goods from China and other suppliers.",
     );
   }
   // ---------- hero: flow map (EU and China through three countries into Russia) ----------
@@ -690,9 +690,9 @@
     const eu = sum("eu"), cn = sum("cn"), hk = sum("hk"), ru = HUBS.reduce((t, hh) => { const v = mapValue("ru", hh, "RU", i); return v == null ? t : t + v; }, 0);
     const cap = document.getElementById("route-caption");
     cap.replaceChildren(
-      `In ${yr} the EU sent `, h("b", { text: fmtMoney(eu) }), ` and China `, h("b", { text: fmtMoney(cn) }),
+      `In ${yr} the EU sent `, h("b", { text: fmtMoney(eu) }), hk > 0 ? `, China ` : ` and China `, h("b", { text: fmtMoney(cn) }),
       ...(hk > 0 ? [` and Hong Kong `, h("b", { text: fmtMoney(hk) }), ``] : []),
-      ` to the three countries, which sent `, h("b", { text: fmtMoney(ru) }), ` of the same goods to Russia. The bands are to scale, and the scale is fixed across years.`,
+      ` to the three countries. The three countries sent `, h("b", { text: fmtMoney(ru) }), ` of the same goods to Russia. The bands are drawn to scale, and the scale is the same for every year.`,
     );
   }
 
@@ -767,8 +767,8 @@
       return [r[i("low")] / 1e6, r[i("high")] / 1e6];
     })();
     const share = supply ? toRu / supply : null;
-    const lede = share == null ? "" : `In ${yr} the three countries reported sending Russia ${share < 0.1 ? "less than a tenth" : `about ${shareW(share)}`} of the battlefield goods they took in from the EU, China and Hong Kong` +
-      (cnGap && cnGap > toRu ? `, and more of China's shipments went missing from their import books than reached Russia on record.` : ".");
+    const lede = share == null ? "" : `In ${yr} the three countries reported exports of battlefield goods to Russia equal to ${share < 0.1 ? "less than a tenth" : `about ${shareW(share)}`} of their imports of these goods from the EU, China and Hong Kong.` +
+      (cnGap && cnGap > toRu ? ` In the same year, the value of Chinese shipments missing from their import records was larger than the value of their recorded exports to Russia.` : "");
     const rowsN = [
       supply ? [`Shipped to the three by the EU, China and Hong Kong, ${yr}`, usd(supply)] : null,
       [`Exported by the three to Russia, on record, ${yr}`, usd(toRu)],
@@ -795,9 +795,9 @@
     // words for "where the latest year stands against before the war"
     const levelW = (m) => {
       if (m == null || !isFinite(m)) return "";
-      if (m >= 1.9) { const k = Math.round(m); return k === 2 ? "still double the pre-war level" : `still about ${k <= 12 ? NUMW[k] : k} times the pre-war level`; }
-      if (m >= 1.1) return `still about ${round10((m - 1) * 100)}% above the pre-war level`;
-      if (m > 0.9) return "back at the pre-war level";
+      if (m >= 1.9) { const k = Math.round(m); return k === 2 ? "double the pre-war level" : `about ${k <= 12 ? NUMW[k] : k} times the pre-war level`; }
+      if (m >= 1.1) return `about ${round10((m - 1) * 100)}% above the pre-war level`;
+      if (m > 0.9) return "at about the pre-war level";
       return `below the pre-war level`;
     };
     const jumped = (x) => x.pre >= MIN_BASE && x.peak != null && x.peak / x.pre >= 1.9;
@@ -806,13 +806,13 @@
       const up = C.filter((x) => jumped(x) && fellSince(x)), flat = C.filter((x) => !jumped(x));
       const names = (a) => a.map((x) => `${x.c}'s`).join(" and ");
       document.getElementById("flows-h").textContent = up.length
-        ? `${names(up)} sales to Russia jumped after the invasion and have fallen since` + (flat.length ? `; ${names(flat)} never took off` : "")
+        ? `${names(up)} sales to Russia increased sharply after the invasion and then decreased` + (flat.length ? `; ${names(flat)} sales stayed small` : "")
         : "Both legs, country by country";
       document.getElementById("flows-sub").textContent = C.map((x) => {
         if (x.lastv == null || x.pre == null) return "";
-        if (x.pre < MIN_BASE) return `${x.c} sold Russia almost none of these goods before the war; in ${ly} it sold ${fmtMoney(x.lastv)}.`;
-        if (jumped(x)) return `${x.c}'s sales to Russia ${grew(x.peak / x.pre)} by ${YEARS[x.pk]}` + (fellSince(x) ? ` and have fallen since, but are ${levelW(x.lastv / x.pre)}` : "") + ` (${fmtMoney(x.lastv)} in ${ly}).`;
-        return `${x.c}'s sales to Russia never took off: ${fmtMoney(x.lastv)} in ${ly}.`;
+        if (x.pre < MIN_BASE) return `${x.c} sold almost none of these goods to Russia before the war. In ${ly} it sold ${fmtMoney(x.lastv)}.`;
+        if (jumped(x)) return `${x.c}'s sales to Russia ${grew(x.peak / x.pre)} by ${YEARS[x.pk]}.` + (fellSince(x) ? ` They then decreased. In ${ly} they were ${fmtMoney(x.lastv)}, ${levelW(x.lastv / x.pre)}.` : ` In ${ly} they were ${fmtMoney(x.lastv)}.`);
+        return `${x.c}'s sales to Russia stayed small: ${fmtMoney(x.lastv)} in ${ly}.`;
       }).filter(Boolean).join(" ");
     }
     // the panels; the shared events only (the goods list's three steps are one mark)
@@ -922,12 +922,12 @@
       const lv = best ? data[best.c].ratio[YEARS.length - 1] : null;
       const after = lv == null || best.i === YEARS.length - 1 ? ""
         : lv >= data[best.c].pre ? `; by ${YEARS[YEARS.length - 1]} the gap had closed`
-        : lv > best.v ? `; the gap has since narrowed` : "";
+        : lv > best.v ? `; the gap has since become smaller` : "";
       document.getElementById("mirror-h").textContent = best && best.drop > 5
         ? (best.v <= 95
-          ? `In ${YEARS[best.i]}, ${shareW(1 - best.v / 100)} of what the EU shipped to ${best.c} never showed up in its import records${after}`
-          : `In ${YEARS[best.i]}, EU shipments to ${best.c} went missing from its import records on a scale not seen before the war${after}`)
-        : "What the EU ships shows up in the importers' records";
+          ? `In ${YEARS[best.i]}, ${shareW(1 - best.v / 100)} of EU shipments to ${best.c} were missing from its import records${after}`
+          : `In ${YEARS[best.i]}, the share of EU shipments missing from ${best.c}'s import records was much larger than before the war${after}`)
+        : "EU shipments appear in the importers' records";
     }
     // Summary: the year with the largest excess gap for each country.
     const parts = D.countries.map((c) => {
@@ -1038,8 +1038,8 @@
         const tl = (p) => `${TIER_NAMES[p.t].split(": ")[0].replace("Tier", "tier")} (${what(p).split(",")[0]})`;
         // Growth leads; the largest tier is named with its own multiple, so its size does not read as growth.
         head = big === fast
-          ? `${capW(TIER_NOUN[fast.t])} are ${c}'s biggest and fastest-growing line to Russia: sales ${grew(fast.xru[last])}`
-          : `${capW(TIER_NOUN[fast.t])} sold from ${c} to Russia ${grew(fast.xru[last])}, while ${TIER_NOUN[big.t]}, the biggest line, ` +
+          ? `${capW(TIER_NOUN[fast.t])} are ${c}'s largest and fastest-growing tier of sales to Russia; these sales ${grew(fast.xru[last])}`
+          : `${c}'s sales of ${TIER_NOUN[fast.t]} to Russia ${grew(fast.xru[last])}; sales of ${TIER_NOUN[big.t]}, its largest tier, ` +
             (big.xru[last] == null ? "were too small before the war to compare" : grew(big.xru[last]));
         named = [big, fast];
       }
@@ -1052,7 +1052,7 @@
       const small = panels.length - ranked.length;
       document.getElementById("tiers-sub").textContent = ranked.length
         ? (rest.length ? `Over the same years, ` + rest.join(", ").replace(/, ([^,]*)$/, " and $1") + "." : "") +
-          (small ? ` ${small === 1 ? "One tier" : `${cap(NUMW[small])} tiers`} sold too little before the war, under ${cur()}${MIN_BASE}M a year, to compare.` : "")
+          (small ? ` ${small === 1 ? "One tier" : `${cap(NUMW[small])} tiers`} had sales under ${cur()}${MIN_BASE}M a year before the war, which is too small to compare.` : "")
         : "Too little data for this country.";
     }
   }
@@ -1077,18 +1077,18 @@
     const sumEU = both.reduce((t, r) => t + r.eu[ly], 0), sumCN = both.reduce((t, r) => t + r.cn[ly], 0);
     const ratio = sumEU ? sumCN / sumEU : null;
     document.getElementById("sup-h").textContent = ratio == null ? "The EU and China as suppliers"
-      : ratio >= 1 ? "China, not Europe, is the bigger supplier" : "Europe, not China, is the bigger supplier";
+      : ratio >= 1 ? "China supplies more of these goods than the EU" : "The EU supplies more of these goods than China";
     const more = route.filter((r) => r.eu[ly] != null && r.cn[ly] != null && r.eu[ly] > r.cn[ly]).map((r) => r.name);
     document.getElementById("sup-sub").textContent =
       // one or two figures a sentence; the rest is in the panels and "Show the numbers"
       `In ${yr}, China shipped ${fmtMoney(sumCN)} of these goods to ${both.map((r) => r.name).join(", ").replace(/, ([^,]*)$/, " and $1")}` +
       (ratio ? `, ${ratio >= 1.9 ? `about ${Math.round(ratio) <= 12 ? NUMW[Math.round(ratio)] : Math.round(ratio)} times as much as the EU` : ratio >= 1 ? "more than the EU" : "less than the EU"}. ` : ". ") +
-      (more.length ? `${more.join(" and ")} ${more.length > 1 ? "are the exceptions, where" : "is the exception, where"} the EU ships more. ` : "") +
+      (more.length ? `The EU ships more than China only to ${more.join(" and ")}. ` : "") +
       (() => {
         // Hong Kong: its largest year to one country, if it shipped more than China that year.
         let best = null;
         for (const r of route) r.hk.forEach((v, i) => { if (v != null && r.cn[i] != null && v > r.cn[i] && (!best || v > best.v)) best = { r, i, v }; });
-        return best ? `In ${YEARS[best.i]}, Hong Kong, which mostly re-exports Chinese goods, sent ${best.r.name} more than China did${best.r.hk[ly] != null && best.r.hk[ly] < best.v / 10 ? "; by " + yr + " that flow had almost stopped" : ""}.` : "";
+        return best ? `Hong Kong mostly re-exports Chinese goods. In ${YEARS[best.i]} it sent more of these goods to ${best.r.name} than China did.${best.r.hk[ly] != null && best.r.hk[ly] < best.v / 10 ? ` By ${yr} this flow had almost stopped.` : ""}` : "";
       })();
 
     const grid = document.getElementById("sup-grid");
@@ -1185,10 +1185,11 @@
       const list = (a) => a.join(", ").replace(/, ([^,]*)$/, " and $1");
       document.getElementById("ctl-h").textContent =
         ur.length > ue.length
-          ? `Battlefield goods took a bigger share of ${list(ur.map((n) => `${n}'s`))} trade with Russia, but not of ${ur.length > 1 ? "their" : "its"} trade with the EU`
+          ? `Battlefield goods increased as a share of ${list(ur.map((n) => `${n}'s`))} trade with Russia` +
+            (ur.every((n) => !ue.includes(n)) ? `; as a share of ${ur.length > 1 ? "their" : "its"} trade with the EU, they did not increase` : "")
           : ue.length
-            ? `Battlefield goods took a bigger share of EU sales to ${list(ue)}`
-            : "Battlefield goods kept pace with trade overall";
+            ? `Battlefield goods increased as a share of EU sales to ${list(ue)}`
+            : "Battlefield goods kept the same share of trade";
     }
     // One supertable for every country, route and comparison alike: one sparkline a leg, all on one
     // scale (the same height is the same share), with the pre-war and latest shares as numbers.
@@ -1298,20 +1299,17 @@
     {
       const a = pooled("ru", eaeu, "listed", "other_ch"), b = pooled("ru", eaeu, "listed_nb", "other_ch");
       const c = pooled("ru", out, "listed", "other_ch"), d = pooled("ru", out, "listed_nb", "other_ch");
-      const word = (v) => (v >= 1.1 ? "faster" : v <= 0.9 ? "slower" : "at the same rate");
+      const word = (v) => (v >= 1.1 ? "faster" : v <= 0.9 ? "more slowly" : "at the same rate");
       const than = (v) => (word(v) === "at the same rate" ? "at the same rate as" : `${word(v)} than`);
       const wa = a == null ? null : word(a), wb = b == null ? null : word(b);
-      document.getElementById("exc-h").textContent = wa == null || wb == null ? "Battlefield goods against their closest relatives"
-        : wa === wb ? (wa === "faster" ? "Battlefield goods outgrew other machinery on the way to Russia"
-          : wa === "slower" ? "Battlefield goods lagged behind other machinery on the way to Russia"
-          : "Battlefield goods grew in step with other machinery on the way to Russia")
-        : wa === "slower" && wb === "faster" ? "Strip out bearings, and battlefield goods outgrew other machinery on the way to Russia"
-        : wa === "faster" && wb === "slower" ? "Bearings drove the growth; without them, battlefield goods lagged behind other machinery"
-        : `Battlefield goods grew ${than(a)} other machinery on the way to Russia; without bearings, ${wb}`;
+      document.getElementById("exc-h").textContent = wa == null || wb == null ? "Battlefield goods compared with similar goods"
+        : wa === wb ? `Battlefield goods sent to Russia grew ${than(a)} other machines and electronics`
+        : wa !== "at the same rate" && wb !== "at the same rate" ? `Without bearings, battlefield goods sent to Russia grew ${than(b)} other machines and electronics`
+        : `Battlefield goods sent to Russia grew ${than(a)} other machines and electronics; without bearings, they grew ${wb}`;
       document.getElementById("exc-sub").textContent = a == null ? "" :
-        `${list(eaeu)} ${eaeu.length > 1 ? "sit" : "sits"} inside the EAEU customs union, with no checks on the Russian border. Since the invasion, the battlefield goods ${eaeu.length > 1 ? "they" : "it"} sent to Russia grew ${pace(a)} other machines and electronics. ` +
-        `Take out bearings and they grew ${pace(b)} the rest.` +
-        (c != null ? ` In ${list(out)}, outside the union, they grew ${pace(c)} the rest` + (pace(c) === pace(d) ? ", with or without bearings." : `; without bearings, ${pace(d).replace(/ (as|than)$/, "")}.`) : "");
+        `${list(eaeu)} ${eaeu.length > 1 ? "are" : "is"} in the EAEU customs union, so there are no customs checks on ${eaeu.length > 1 ? "their borders" : "its border"} with Russia. In 2022–25, compared with the ${baseLabel()}, the battlefield goods that ${eaeu.length > 1 ? "they" : "it"} sent to Russia grew ${pace(a)} other machines and electronics. ` +
+        `Without bearings, they grew ${pace(b)} the other goods.` +
+        (c != null ? ` ${list(out)} ${out.length > 1 ? "are" : "is"} not in the customs union. ${out.length > 1 ? "Their" : "Its"} battlefield goods grew ${pace(c)} the other goods` + (pace(c) === pace(d) ? ", with and without bearings." : `. Without bearings, they grew ${pace(d)} the other goods.`) : "");
     }
     // One log scale for every chart in the grid.
     const all = [];
@@ -1330,7 +1328,7 @@
       if (c === COMP[0]) kids.push(h("h3", { class: "ctl-group", text: "Comparison countries, outside the EAEU" }));
       const ru = cells[`ru|${c}`]
         ? h("div", { class: "chart sm" })
-        : h("p", { class: "exc-small", text: `Too small to compare: listed goods were ${fmtMoney(baseOf(ser("ru", c, "listed")) || 0)} a year before the war and ${fmtMoney(avgOf(ser("ru", c, "listed"), after) || 0)} a year in 2022–25` });
+        : h("p", { class: "exc-small", text: `Too small to compare. Battlefield goods were ${fmtMoney(baseOf(ser("ru", c, "listed")) || 0)} a year before the war and ${fmtMoney(avgOf(ser("ru", c, "listed"), after) || 0)} a year in 2022–25.` });
       kids.push(h("div", { class: "ctl-row", "data-c": c }, [
         h("div", { class: "ctl-name", text: name(c) + (meta.countries[c].eaeu ? " (EAEU)" : "") }),
         h("figure", {}, [h("figcaption", { class: "mobile-only", text: "From the EU" }), h("div", { class: "chart sm" })]),
@@ -1389,9 +1387,9 @@
       excessDots(document.getElementById("exc-dots"), R);
     }
     document.getElementById("exc-note").textContent =
-      `The table divides the growth of battlefield goods by the growth of the comparison goods, 2022–25 against the ${baseLabel()}; ×1 means they grew alike. ` +
-      `Countries in a group are pooled, and since both sides are in one currency, prices and exchange rates cancel out. ` +
-      `The same-heading comparison is closer, but goods can slip between codes within a heading. Sales to Russia come from the exporter's own records, so they are a floor.`;
+      `The table divides the growth of battlefield goods by the growth of the other goods, for 2022–25 compared with the ${baseLabel()}. A value of ×1 means that both grew at the same rate. ` +
+      `Countries in one group are added together. Both values are in the same currency, so prices and exchange rates do not change the ratio. ` +
+      `The comparison within the same four-digit heading uses goods that are more similar. Goods can also move between codes inside one heading. Sales to Russia come from the exporting country's records, so they are a lower limit.`;
   }
 
 
@@ -1446,8 +1444,8 @@
         if (v != null && data[c].pre && YEARS[i] >= 2022 && (!best || 1 - v / data[c].pre > best.drop)) best = { c, i, v, drop: 1 - v / data[c].pre };
       });
       document.getElementById("mcn-h").textContent = best && best.drop > 0.1
-        ? `Chinese shipments went missing too: in ${YEARS[best.i]}, ${names[best.c]} recorded ${shareW(best.v / 100)} of what China says it sent, against ${shareW(data[best.c].pre / 100)} before the war`
-        : "Checked against China";
+        ? `Shipments from China are also missing: in ${YEARS[best.i]}, ${names[best.c]} recorded ${shareW(best.v / 100)} of what China reported, compared with ${shareW(data[best.c].pre / 100)} before the war`
+        : "Check with Chinese records";
     }
     void style; void usdM;
     const head = ["Year"];
@@ -1503,19 +1501,19 @@
       // Largest share first: "71% of Kyrgyzstan's ...; for Kazakhstan, 27%".
       near.sort((a, b) => b.share - a.share);
       document.getElementById("uv-h").textContent = near.length
-        ? `${near[0].share >= 60 ? "Most" : near[0].share > 50 ? "More than half" : capW(shareW(near[0].share / 100))} of what ${NAMES[near[0].c]} sells Russia is priced like European goods` +
-          near.slice(1).map((x) => `; in ${NAMES[x.c]}'s case, ${x.share >= 60 ? "most" : x.share > 50 ? "more than half" : shareW(x.share / 100)}`).join("")
-        : "What a kilogram costs";
+        ? `${near[0].share >= 60 ? "Most" : near[0].share > 50 ? "More than half" : capW(shareW(near[0].share / 100))} of ${NAMES[near[0].c]}'s sales to Russia ${near[0].share > 50 ? "are" : "is"} at prices close to EU prices` +
+          near.slice(1).map((x) => `; for ${NAMES[x.c]}, the share is ${shareW(x.share / 100)}`).join("")
+        : "Price per kilogram";
       const k = get("ru", "KG", yr, "851762"), ke = get("eu", "KG", yr, "851762"), kc = get("cn", "KG", yr, "851762");
       const z = get("ru", "KZ", yr, "851762"), ze = get("eu", "KZ", yr, "851762"), zc = get("cn", "KZ", yr, "851762");
       const check = near.map((x) => ({ c: x.c, a: x.share, b: nearShare(x.c, "cm") })).filter((x) => x.b != null);
       const side = (r, e, cn) => (Math.abs(Math.log(r.uv / e.uv)) < Math.abs(Math.log(r.uv / cn.uv)) ? "about the EU price" : "about the Chinese price");
       document.getElementById("uv-sub").textContent = (k && ke && kc && z && ze && zc
-        ? `Routers and data transmitters (8517.62) are a clear case: in ${yr}, Kyrgyzstan sold them to Russia at ${side(k, ke, kc)}, Kazakhstan at ${side(z, ze, zc)}. `
+        ? `One example is routers and data transmitters (8517.62). In ${yr}, Kyrgyzstan sold them to Russia at ${side(k, ke, kc)}. Kazakhstan sold them at ${side(z, ze, zc)}. `
         : "") + (check.length
           ? check.every((x) => Math.abs(x.b - x.a) < 5)
-            ? "Taking China's prices from the importers' records instead of China's own barely changes these shares."
-            : "Taking China's prices from the importers' records instead of China's own moves the shares to " + check.map((x) => `${Math.round(x.b)}% for ${NAMES[x.c]}`).join(" and ") + "."
+            ? "If China's prices are taken from the importers' records, the shares change very little."
+            : "If China's prices are taken from the importers' records, the shares are " + check.map((x) => `${Math.round(x.b)}% for ${NAMES[x.c]}`).join(" and ") + "."
           : "");
     }
     // One log scale for all rows.
@@ -1617,8 +1615,8 @@
     }
     document.getElementById("uv-table").replaceChildren(head, h("tbody", {}, body));
     document.getElementById("uv-note").textContent =
-      "In the index, ×1 means goods bound for Russia are valued per kilo exactly like the supplier's goods under the same codes; below ×1, they are cheaper. " +
-      "Only codes weighed on both legs count, and a few small codes can swing Kyrgyzstan's and Uzbekistan's index.";
+      "In the index, ×1 means that the goods sent to Russia have the same price per kilogram as the supplier's goods under the same codes. Below ×1, the goods sent to Russia are cheaper. " +
+      "Only codes with weights on both legs are counted. A few small codes can change the index for Kyrgyzstan and Uzbekistan by a large amount.";
   }
 
 
@@ -1674,28 +1672,28 @@
     {
       const kg = get("KG", ly);
       document.getElementById("est-h").textContent = kg && kg.high != null
-        ? `Kyrgyzstan reported ${usd(kg.recorded)} of battlefield goods sold to Russia in ${ly}, but up to ${usd(kg.high - kg.recorded)} more arrived in the country unrecorded`
+        ? `In ${ly} Kyrgyzstan reported ${usd(kg.recorded)} of battlefield goods sold to Russia; up to ${usd(kg.high - kg.recorded)} more entered the country without an import record`
         : "How much reached Russia through each country";
-      const ratioW = (q) => (q >= 1.9 ? `about ${Math.round(q) <= 12 ? NUMW[Math.round(q)] : Math.round(q / 10) * 10} times the record` : q >= 1.1 ? `about ${round10((q - 1) * 100)}% above the record` : "close to the record");
+      const ratioW = (q) => (q >= 1.9 ? `about ${Math.round(q) <= 12 ? NUMW[Math.round(q)] : Math.round(q / 10) * 10} times the recorded value` : q >= 1.1 ? `about ${round10((q - 1) * 100)}% above the recorded value` : "close to the recorded value");
       document.getElementById("est-sub").textContent = `In ${ly}, the ceiling for goods passing through was ` + ["KG", "KZ", "UZ"].map((c) => {
         const r = get(c, ly);
         return r ? (r.high != null && r.low > 0 ? `${ratioW(r.high / r.low)} for ${N[c]}` : `not measurable for ${N[c]}`) : "";
-      }).filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1") + ". The table under the chart gives every figure." +
-        (kg && kg.eu_priced_share != null ? ` ${kg.eu_priced_share > 0.5 ? "Most" : shareW(kg.eu_priced_share).replace(/^./, (x) => x.toUpperCase())} of Kyrgyzstan's recorded exports to Russia, by value, are in codes priced like EU goods (see Price per kg).` : "");
+      }).filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1") + ". The table under the chart gives all values." +
+        (kg && kg.eu_priced_share != null ? ` ${kg.eu_priced_share > 0.5 ? "Most" : shareW(kg.eu_priced_share).replace(/^./, (x) => x.toUpperCase())} of the value of Kyrgyzstan's recorded exports to Russia is in codes with prices close to EU prices (see Price per kilogram).` : "");
       const S = M.sellers;
       document.getElementById("est-sellers").replaceChildren(
-        `${S.KG > 1.5 * S.measured_recorded_KG ? "Russia's own customs records tell a bigger story. " : ""}In ${S.period.replace("-", "–")} they logged `, h("b", { text: usd(S.KG) }),
-        ` of battlefield goods sold by Kyrgyz companies, ` +
-        (S.KG >= 1.9 * S.measured_recorded_KG ? `about ${NUMW[Math.round(S.KG / S.measured_recorded_KG)] || Math.round(S.KG / S.measured_recorded_KG)} times what Kyrgyzstan reported exporting to Russia in the same months` : `more than Kyrgyzstan reported exporting to Russia in the same months`) + `; the black mark on the chart shows it. ` +
-        `Most of it was shipped from somewhere else, chiefly China and Hong Kong: by country of dispatch, Kyrgyzstan is not even in the top ten. ` +
-        `Kazakh and Uzbek companies are not in the sellers' top ten either.`
+        `${S.KG > 1.5 * S.measured_recorded_KG ? "Russia's customs records give a larger value. " : ""}In ${S.period.replace("-", "–")} Russian customs recorded `, h("b", { text: usd(S.KG) }),
+        ` of battlefield goods sold by Kyrgyz companies. ` +
+        (S.KG >= 1.9 * S.measured_recorded_KG ? `This is about ${NUMW[Math.round(S.KG / S.measured_recorded_KG)] || Math.round(S.KG / S.measured_recorded_KG)} times the value that Kyrgyzstan reported as exports to Russia in the same months.` : `This is more than the value that Kyrgyzstan reported as exports to Russia in the same months.`) + ` The black mark on the chart shows this value. ` +
+        `Most of these goods were shipped from other countries, mainly China and Hong Kong. By country of dispatch, Kyrgyzstan is not in the top ten. ` +
+        `Kazakh and Uzbek companies are also not in the top ten sellers.`
       );
       document.getElementById("est-note").replaceChildren(
-        "Russian customs data: ",
+        "Source of the Russian customs data: ",
         h("a", { href: S.source, target: "_blank", rel: "noopener", text: "KSE, “Challenges of Export Controls Enforcement” (January 2024), Appendix 3" }),
-        ". KSE notes that these records leave out some trade inside the EAEU, so they cannot track goods physically moving through Kazakhstan or Kyrgyzstan. " +
-        "Missing imports come from the mirror checks in Part 2. Kazakhstan lacks import detail for 2022, so that year has no ceiling. The ceiling treats every missing shipment as if it went on to Russia; some may have stayed in the country unrecorded, so the true value is below it. " +
-        "Uzbekistan's ceiling is high because its recorded imports from China dropped far below a pre-war ratio that was over 100%; some of that drop may reflect a change in how it records origin. ",
+        ". KSE states that these records do not include all trade inside the EAEU, so they cannot measure the physical movement of goods through Kazakhstan or Kyrgyzstan. " +
+        "The missing imports come from the mirror checks in Part 2. Kazakhstan has no import data for 2022, so it has no ceiling for that year. The ceiling assumes that every missing shipment went on to Russia. Some shipments may have stayed in the country without a record, so the true value is below the ceiling. " +
+        "Uzbekistan's ceiling is high because its recorded imports from China fell far below its pre-war ratio, which was above 100%. Part of this fall may come from a change in how Uzbekistan records the country of origin. ",
         ...(() => {
           // Hong Kong is not a leg of the ceiling: its largest year to one country, as a known gap.
           const SP = D.suppliers;
@@ -1705,7 +1703,7 @@
           const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
           if (!top) return [];
           const [c, y] = top[0].split("|");
-          return [`Hong Kong is not part of the ceiling. It shipped ${usd(top[1] * 1e6)} (current US dollars) of these goods to ${N[c]} in ${y}, but importers file such goods under their origin, mostly China, so adding them to the China leg would count them twice. We leave this as a known gap.`];
+          return [`Hong Kong is not part of the ceiling. In ${y} it shipped ${usd(top[1] * 1e6)} (current US dollars) of these goods to ${N[c]}. Importers record such goods by their country of origin, which is mostly China. If these goods were added to the China leg, they would be counted twice. This is a known gap.`];
         })(),
       );
     }
@@ -1829,8 +1827,8 @@
         h("h3", { class: "ctl-group", text: "Found in Russian weapons" }),
         W.length
           ? h("ul", { class: "xp-wlist" }, W.map((r) => h("li", {}, [h("b", { text: r[1] }), `: ${r[2]} (${String(r[3]).includes(";") ? `pp. ${String(r[3]).replace(/;\s*/g, ", ")}` : `p. ${r[3]}`})` + (r[4] ? `; ${r[4]}` : "") + "."])))
-          : h("p", { class: "aside", text: "The IISS/CAR report names no part under this code. Every code is on the EU list because it was found in, or is critical to, Russian weapon systems used in Ukraine." }),
-        h("p", { class: "aside" }, ["Source: ", src, ". The report lists part types rather than customs codes. Matching parts to codes is our own work, and some parts could go under more than one. In CAR's sample, tier 1 holds more than 25% of Shahed-136 parts and about 40% of Kh-69 parts, while under 10% of all parts fall outside the list (p. 11; page numbers as printed)."]),
+          : h("p", { class: "aside", text: "The IISS/CAR report names no part under this code. The EU put each code on its list because the goods were found in, or are critical to, Russian weapon systems used in Ukraine." }),
+        h("p", { class: "aside" }, ["Source: ", src, ". The report lists types of parts. We matched the parts to customs codes ourselves, and some parts fit more than one code. In CAR's sample, more than 25% of Shahed-136 parts and about 40% of Kh-69 parts are in tier 1. Less than 10% of all parts are outside the list (p. 11; page numbers as printed)."]),
       );
     }
     // the finding: largest route to Russia, and the supply into it
@@ -1943,7 +1941,7 @@
           h("div", { class: "table-wrap" }, h("table", { class: "supertable" }, [
             h("thead", {}, h("tr", {}, ["Line", "Goods", ...years.map((y) => (y === lastY ? lastLab : String(y))), `Per kg, ${lastY}`].map((t) => h("th", { text: t })))),
             h("tbody", {}, body)])),
-          h("p", { class: "aside", text: `Source: Kazakhstan's Bureau of National Statistics, EAEU trade by 10-digit code (company reports on form 1-TS). The English names are our own short translations of the bureau's Russian; hover over one to see the original. ${lines.length > 10 ? `Top 10 of ${lines.length} lines. ` : ""}Kyrgyzstan and Uzbekistan do not publish 10-digit data like this.` }),
+          h("p", { class: "aside", text: `Source: Kazakhstan's Bureau of National Statistics, EAEU trade by 10-digit code (company reports on form 1-TS). The English names are our short translations of the bureau's Russian names. Hover over a name to see the Russian text. ${lines.length > 10 ? `The table shows the 10 largest of ${lines.length} lines. ` : ""}Kyrgyzstan and Uzbekistan do not publish data at this level.` }),
         );
       }
     }
@@ -2019,13 +2017,13 @@
       const kgO = items.filter((x) => x.c === "KG" && (x.kind === "objection" || x.kind === "plays down"));
       const yr = (d) => d.slice(0, 4);
       document.getElementById("resp-h").textContent = kz.length && kgM.length
-        ? `Kazakhstan has pledged since ${yr(kz[0].date)} not to be a sanctions route; Kyrgyzstan's first restriction of its own came only in ${yr(kgM[0].date)}`
+        ? `Kazakhstan has promised since ${yr(kz[0].date)} that it will not help Russia avoid sanctions; Kyrgyzstan took its first restrictive measure in ${yr(kgM[0].date)}`
         : "What the governments said and did";
       const firstKzMeasure = items.find((x) => x.c === "KZ" && x.kind === "measure");
       document.getElementById("resp-sub").textContent = [
         kz.length ? `Kazakhstan made the promise ${timesW(kz.length)} between ${fmtD(kz[0].date)} and ${fmtD(kz[kz.length - 1].date)}.` : "",
-        firstKzMeasure && firstKzMeasure.chg.v != null ? `In the six months after it announced a goods-tracking system on ${fmtD(firstKzMeasure.date)}, its sales of battlefield goods to Russia ${firstKzMeasure.chg.v < 0 ? `fell about ${round10(-firstKzMeasure.chg.v)}% further than its neighbours'` : `did about ${round10(firstKzMeasure.chg.v)}% better than its neighbours'`}.` : "",
-        kgO.length ? `Kyrgyzstan, meanwhile, played down or rejected the sanctions on its banks ${timesW(kgO.length)} before its first step on ${fmtD(kgM[0].date)}.` : "",
+        firstKzMeasure && firstKzMeasure.chg.v != null ? `In the six months after it announced a goods-tracking system on ${fmtD(firstKzMeasure.date)}, its sales of battlefield goods to Russia ${firstKzMeasure.chg.v < 0 ? `fell by about ${round10(-firstKzMeasure.chg.v)}% more than the sales of the other two countries` : `rose by about ${round10(firstKzMeasure.chg.v)}% more than the sales of the other two countries`}.` : "",
+        kgO.length ? `Before its first measure on ${fmtD(kgM[0].date)}, Kyrgyzstan made ${kgO.length === 1 ? "one statement" : `${kgO.length <= 12 ? NUMW[kgO.length] : kgO.length} statements`} that played down or rejected the sanctions on its banks.` : "",
       ].filter(Boolean).join(" ");
     }
     // The monthly chart with every step on it is in enforcementTimeline (Part 4 opener); here only the table.
@@ -2085,11 +2083,11 @@
     const byLast = [...members].sort((a, b) => get(b, last) - get(a, last));
     const risers = members.filter((m) => get(m, peak) >= 5 && pre(m) > 0).sort((a, b) => get(b, peak) / pre(b) - get(a, peak) / pre(a)).slice(0, 3);
     document.getElementById("mem-sub").textContent =
-      `Over the same years, exports from the other ${nRest} member states ${grew(rPeak / rPre)}${last !== peak ? ` and then ${grew(rLast / rPeak)}` : ""}. ` +
+      `In the same years, exports from the other ${nRest} member states ${grew(rPeak / rPre)}${last !== peak ? ` and then ${grew(rLast / rPeak)}` : ""}. ` +
       `${capW(PN(byLast[0]))} and ${PN(byLast[1])} shipped the most in ${last}` + (Math.abs(get(byLast[0], last) / get(byLast[1], last) - 1) < 0.05 ? `, about ${usd(get(byLast[0], last))} each. ` : `: ${usd1(get(byLast[0], last))} and ${usd1(get(byLast[1], last))}. `) +
       (risers.length
-        ? `Of the states that shipped at least $5M in ${peak}, ${PN(risers[0])}'s exports ${grew(get(risers[0], peak) / pre(risers[0]))}, the fastest rise` +
-          (risers.length > 1 ? `; ${listAnd(risers.slice(1).map(PN))} came next.` : ".")
+        ? `Of the states that shipped at least $5M in ${peak}, ${PN(risers[0])} had the fastest rise: its exports ${grew(get(risers[0], peak) / pre(risers[0]))}.` +
+          (risers.length > 1 ? ` ${capW(listAnd(risers.slice(1).map(PN)))} had the next fastest rises.` : "")
         : "");
     // why the importers' records by member state are not compared: they follow the country of origin
     {
@@ -2101,7 +2099,7 @@
       const diff = members.filter((m) => ex[m] != null && I[`${m}|${ky}`] != null).map((m) => ({ m, e: ex[m], i: I[`${m}|${ky}`] }));
       const less = diff.sort((a, b) => (b.e - b.i) - (a.e - a.i))[0], more = [...diff].sort((a, b) => (b.i - b.e) - (a.i - a.e))[0];
       document.getElementById("mem-origin").textContent = less && more && isFinite(ky)
-        ? `The importers' own records cannot be checked state by state. They file goods under the country that made them; the EU files them under the state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. Part 2 compares the two records for the EU as a whole, where it does not matter which state shipped the goods.`
+        ? `The importers' records cannot be compared with EU records for each member state. Importers record goods by the country where the goods were made. The EU records goods by the member state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} of imports from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. Part 2 compares the two records for the EU as a whole. At that level, the shipping state does not matter.`
         : "";
     }
 
@@ -2241,13 +2239,13 @@
     const rank = (m) => byShip.indexOf(m) + 1;
     const ordW = (n) => ["", "largest", "second-largest", "third-largest", "fourth-largest", "fifth-largest"][n] || `number ${n}`;
     document.getElementById("case-h").textContent = bigNone.length
-      ? `${capW(listW(bigNone.map(PN)))}, among the largest shippers, ${bigNone.length > 1 ? "have" : "has"} no public case that names the route`
-      : `${capW(w(cases.length))} EU cases name the route through Central Asia`;
+      ? `${capW(listW(bigNone.map(PN)))} ${bigNone.length > 1 ? "are" : "is"} among the largest shippers and ${bigNone.length > 1 ? "have" : "has"} no public case about the route`
+      : `${capW(w(cases.length))} public EU cases concern the route through Central Asia`;
     document.getElementById("case-sub").textContent =
-      `${capW(w(cases.length))} cases in ${w(new Set(cases.map((x) => x.c)).size)} member states say goods went to Russia through Central Asia; ` +
-      `${w(decided.length)} ended in a conviction or a fine and ${w(open.length)} are still open. ` +
-      (bigNone.length ? `${capW(listW(bigNone.map(PN)))}, the ${listW(bigNone.map((m) => ordW(rank(m)).replace("-largest", bigNone.length > 1 ? "-" : "-largest")))}${bigNone.length > 1 ? "largest shippers" : " shipper"} in ${sy}, ${bigNone.length > 1 ? "have" : "has"} none. ` : "") +
-      `These are only the cases made public: EU states report thousands of sanctions investigations but name few.`;
+      `${capW(w(cases.length))} cases in ${w(new Set(cases.map((x) => x.c)).size)} member states say that goods went to Russia through Central Asia. ` +
+      `${capW(w(decided.length))} ended in a conviction or a fine, and ${w(open.length)} are still open. ` +
+      (bigNone.length ? `${capW(listW(bigNone.map(PN)))} ${bigNone.length > 1 ? "were" : "was"} the ${listW(bigNone.map((m) => ordW(rank(m)).replace("-largest", bigNone.length > 1 ? "-" : "-largest")))}${bigNone.length > 1 ? "largest shippers" : " shipper"} in ${sy}, and ${bigNone.length > 1 ? "have" : "has"} no such case. ` : "") +
+      `The list has only public cases. EU states report thousands of sanctions investigations and name few of them.`;
 
     // A. the league table by member state: who ships, who prosecutes
     const rowsL = byShip.filter((m, i) => i < 8 || withCase.has(m));
@@ -2308,27 +2306,26 @@
       const kgW = kg.waves && kg.waves.median_effect_pct, kgO = kg.other_months && kg.other_months.median_effect_pct;
       const strong = X.waves.filter((w) => w.share_as_low != null && w.share_as_low <= 0.1).sort((a, b) => a.effect_pct - b.effect_pct);
       document.getElementById("dx-h").textContent = kzW != null && kgW != null
-        ? `After each wave of blacklistings, Kazakhstan's sales to Russia ${({ "fell more": "fell harder than its neighbours'", "did not fall more": "did not fall harder than its neighbours'" })[word(kzW, kzO)] || "moved as usual"}; Kyrgyzstan's mostly ${({ "fell more": "fell harder", "did not fall more": "did not" })[word(kgW, kgO)] || "moved as usual"}`
-        : "What blacklisting did to trade";
-      const rel = (v) => (v == null ? "—" : `${Math.abs(Math.round(v))}% ${v < 0 ? "behind" : "ahead of"}`);
-      const rel2 = (v) => (v == null ? "—" : `${Math.abs(Math.round(v))}% ${v < 0 ? "behind" : "ahead"}`);
+        ? `After waves of blacklistings, Kazakhstan's sales to Russia ${({ "fell more": "usually fell more than the sales of the other two countries", "did not fall more": "usually did not fall more than the sales of the other two countries" })[word(kzW, kzO)] || "changed as in other months"}; Kyrgyzstan's sales ${({ "fell more": "usually fell more", "did not fall more": "usually did not" })[word(kgW, kgO)] || "changed as in other months"}`
+        : "Sales after blacklistings";
+      const rel = (v) => (v == null ? "—" : `${Math.abs(Math.round(v))}% ${v < 0 ? "below" : "above"}`);
       const and = (a) => a.join(", ").replace(/, ([^,]*)$/, " and $1");
       document.getElementById("dx-sub").textContent =
-        `In the six months after a wave, Kazakhstan's sales to Russia typically ran ${rel(kzW)} its neighbours', against ${rel2(kzO)} in ordinary months. ` +
-        `Kyrgyzstan's ran ${rel2(kgW)}, against ${rel2(kgO)} in ordinary months. ` +
-        (strong.length ? `${strong.length === 1 ? "One wave stands" : `${capW(NUMW[strong.length])} waves stand`} out, each followed by a fall deeper than in nine out of ten ordinary months: ` +
+        `In the six months after a wave, the median change in Kazakhstan's sales to Russia was ${rel(kzW)} the change for the other two countries. In other months, it was ${rel(kzO)}. ` +
+        `For Kyrgyzstan, the median after a wave was ${rel(kgW)}, and in other months ${rel(kgO)}. ` +
+        (strong.length ? `${strong.length === 1 ? "One wave was" : `${capW(NUMW[strong.length])} waves were`} followed by a fall larger than in 90% of other months: ` +
           and(strong.map((w) => `the ${w.lists.join(" and ")} wave on ${N[w.country]} in ${fmtM(w.month)}`)) + "." : "");
       // Payment channels against trading firms, Kyrgyzstan (where nearly all payment-channel waves are).
       const T = X.by_type, kgP = T && T.payment.KG, kgT = T && T.trade.KG;
       document.getElementById("dx-pay").textContent = kgP && kgT
-        ? (kgP.median_effect_pct >= 0 ? "Going after the money did not dent Kyrgyzstan's trade. " : "") +
-          `Net of its neighbours, its sales to Russia typically ${grew(1 + kgP.median_effect_pct / 100)} after the ${kgP.n <= 12 ? NUMW[kgP.n] : kgP.n} waves that hit banks, payment firms or crypto firms, and ${grew(1 + kgT.median_effect_pct / 100)} after the ${kgT.n <= 12 ? NUMW[kgT.n] : kgT.n} waves of trading firms alone. ` +
-          `No single bank listing was followed by a fall. The two falls came after the August and October 2025 actions against the whole A7A5 network, when a bank, a crypto exchange, the stablecoin firm and its issuer were hit on several lists at once. The windows overlap, so it is one episode, not two.`
+        ? `In Kyrgyzstan, after the ${kgP.n <= 12 ? NUMW[kgP.n] : kgP.n} waves that included banks, payment firms or crypto firms, the median change in sales to Russia was ${rel(kgP.median_effect_pct)} the change for the other two countries. ` +
+          `After the ${kgT.n <= 12 ? NUMW[kgT.n] : kgT.n} waves with trading firms only, it was ${rel(kgT.median_effect_pct)}. ` +
+          `No listing of a single bank was followed by a fall. The two falls came after the actions of August and October 2025 against the A7A5 network. These actions put a bank, a crypto exchange, the stablecoin firm and its issuer on several lists at the same time. The two six-month periods overlap, so the two falls count as one event.`
         : "";
       document.getElementById("dx-note").textContent =
-        `Waves close together share months, so they are not independent tests, and other events, such as the April 2026 EU ban, fall in the same windows. ` +
-        `Uzbekistan's sales to Russia fell in most months, so its waves are lost in the trend. Months with under $${X.min_base / 1000}k a month beforehand are dropped. ` +
-        `Sales to Russia are the exporter's own records, so they are a floor; the listings are those shown above.`;
+        `Waves that are close together share months, so they are not independent tests. Other events, such as the EU ban of April 2026, also fall in the same periods. ` +
+        `Uzbekistan's sales to Russia fell in most months, so the effect of its waves cannot be separated from the general fall. Months with sales under $${X.min_base / 1000}k a month before the wave are left out. ` +
+        `Sales to Russia come from the exporting country's records, so they are a lower limit. The listings are the ones in the list above.`;
     }
     // The strip of waves is now the first row of each country in the Part 4 opener (enforcementTimeline).
     // the table
@@ -2422,13 +2419,13 @@
     const kzS = series("KZ").filter((x) => x[0] >= "2024-01"), uzS = series("UZ").filter((x) => x[0] >= "2024-01").map((x) => x[1]).sort((p, q) => p - q);
     const kzMin = Math.min(...kzS.map((x) => x[1])), kzMax = Math.max(...kzS.map((x) => x[1]));
     const uzMed = uzS.length ? uzS[Math.floor(uzS.length / 2)] : null;
-    const epName = ep && ep.a7 ? "the 2025 crackdown on the A7A5 payment network" : ep ? `the steps of ${mn(ep.start)}–${mn(ep.end)}` : "";
+    const epName = ep && ep.a7 ? "the 2025 actions against the A7A5 payment network" : ep ? `the steps of ${mn(ep.start)}–${mn(ep.end)}` : "";
     document.getElementById("enf-h").textContent = story
       ? `Kyrgyzstan's sales to Russia fell by ${fallW(story.fall)} during ${epName}`
-      : "No enforcement step moved the flow of battlefield goods to Russia for long";
+      : "Sales of battlefield goods to Russia did not change for long after any enforcement step";
     document.getElementById("enf-sub").textContent = story
-      ? `The fall began in ${new Date(story.peak[0] + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}${mi(story.peak[0]) < mi(ep.start) ? ", before the first step" : ""}. By ${new Date(story.last[0] + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })} sales had come back to about ${round10(100 * story.back)}% of the peak. ` +
-        `Kazakhstan's sales, about ten times larger, stayed between ${usdK(kzMin)} and ${usdK(kzMax)} a month through every step since 2024. Uzbekistan's are too small and irregular to read.`
+      ? `The fall started in ${new Date(story.peak[0] + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}${mi(story.peak[0]) < mi(ep.start) ? ", before the first step" : ""}. In ${new Date(story.last[0] + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })} sales were about ${round10(100 * story.back)}% of the peak. ` +
+        `Kazakhstan's sales are about ten times larger. Since 2024 they have stayed between ${usdK(kzMin)} and ${usdK(kzMax)} a month, through all steps. Uzbekistan's sales are too small and irregular for this chart.`
       : "";
     // ten times larger: say what the data say
     if (story) {
@@ -2458,7 +2455,7 @@
       if (ep && ep.c === c) {
         el("rect", { x: x(ep.start) - 2, y: top - 4, width: x(ep.end) - x(ep.start) + 4, height: H - top - 2, class: "tl-ep" }, svg);
         const t = el("text", { x: x(ep.start) - 6, y: top - 12, "text-anchor": "end", class: "tl-ann" }, svg);
-        t.textContent = ep.a7 ? (small ? `A7A5 crackdown, ${mn(ep.start).split(" ")[0]}–${mn(ep.end)}` : `${mn(ep.start).split(" ")[0]}–${mn(ep.end)}: US, UK and EU go after the A7A5 payment network`) : `${mn(ep.start)}–${mn(ep.end)}: ${ep.n} steps`;
+        t.textContent = ep.a7 ? (small ? `A7A5 actions, ${mn(ep.start).split(" ")[0]}–${mn(ep.end)}` : `${mn(ep.start).split(" ")[0]}–${mn(ep.end)}: US, UK and EU actions against the A7A5 payment network`) : `${mn(ep.start)}–${mn(ep.end)}: ${ep.n} steps`;
       }
       for (const t of ticks) {
         el("line", { x1: L, x2: W - Rm, y1: y(t), y2: y(t), class: t === 0 ? "tl-base" : "tl-grid" }, svg);
@@ -2496,7 +2493,7 @@
           mk.addEventListener("blur", hideTip);
         }
       });
-      const cap = c === "KG" ? "" : c === "KZ" ? `stayed between ${usdK(kzMin)} and ${usdK(kzMax)} a month through every step since 2024` : uzMed != null ? `too small and irregular to read: half the months since 2024 under ${usdK(uzMed)}` : "";
+      const cap = c === "KG" ? "" : c === "KZ" ? `between ${usdK(kzMin)} and ${usdK(kzMax)} a month since 2024` : uzMed != null ? `too small and irregular for this chart: half the months since 2024 are under ${usdK(uzMed)}` : "";
       kids.push(h("figure", { class: `tl-block${c === "KG" ? " tl-main" : ""}` }, [
         h("figcaption", {}, [N[c], cap ? h("span", { text: cap }) : null]), svg]));
     }
@@ -2531,7 +2528,7 @@
       const rows = E.table.map((r) => ({ r, v: pctOf(r.q1.ru) })).filter((x) => x.v != null);
       const fell = rows.filter((x) => x.v <= -30);
       document.getElementById("ev-h").textContent =
-        `Sales to Russia dropped by more than 30% after ${fell.length} of ${rows.length} sanctions events`;
+        `Sales to Russia fell by more than 30% after ${fell.length} of ${rows.length} sanctions events`;
       // Two rules that small, noisy rows cannot win: the largest fall beyond the comparison countries
       // (events aimed at one country), and the largest fall in dollars.
       const sgn = (v) => `${v < 0 ? "−" : "+"}${Math.abs(Math.round(v))}%`;
@@ -2542,8 +2539,8 @@
       const beyond = rows.map((x) => ({ ...x, c: x.r.q3.ru ? pctOf(x.r.q3.ru) : null })).filter((x) => x.c != null).sort((a, b) => (a.v - a.c) - (b.v - b.c))[0];
       const dollars = rows.map((x) => ({ ...x, d: x.r.q1.ru.after - x.r.q1.ru.before })).sort((a, b) => a.d - b.d)[0];
       document.getElementById("ev-sub").textContent = [
-        beyond && beyond.v - beyond.c < 0 ? `Against its benchmark, the sharpest fall came in ${N[beyond.r.country]} after ${evn(beyond.r)}: its sales to Russia ${grew(1 + beyond.v / 100)}, while those of ${list(beyond.r.q3.ru_who)} ${grew(1 + beyond.c / 100)}.` : "",
-        dollars && dollars.d < 0 ? `In dollars, the biggest drop came after ${evn(dollars.r)}: ${N[dollars.r.country]}'s sales to Russia lost about ${moneyK(-dollars.d)} a month.` : "",
+        beyond && beyond.v - beyond.c < 0 ? `Compared with the benchmark, the largest fall was in ${N[beyond.r.country]} after ${evn(beyond.r)}. Its sales to Russia ${grew(1 + beyond.v / 100)}. In the same period, the sales of ${list(beyond.r.q3.ru_who)} ${grew(1 + beyond.c / 100)}.` : "",
+        dollars && dollars.d < 0 ? `In dollars, the largest fall came after ${evn(dollars.r)}. ${N[dollars.r.country]}'s sales to Russia fell by about ${moneyK(-dollars.d)} a month.` : "",
       ].filter(Boolean).join(" ");
     }
     const head = h("thead", {}, [
@@ -2610,8 +2607,8 @@
       const a = p(S["eu|KG|banned"]), bb = p(S["cn|KG|banned"]), c = p(S["ru|KG|banned"]);
       document.getElementById("ban-h").textContent = a == null ? "The April 2026 EU ban on Kyrgyzstan"
         // Short: the comparison months and exports to Russia are in the text under it.
-        : `After the ban, EU shipments to Kyrgyzstan ${grew(1 + a / 100)}` +
-          (bb == null ? "" : bb >= 10 ? `; Kyrgyzstan bought about ${round10(bb)}% more of the same goods from China` : `; its purchases of the same goods from China ${grew(1 + bb / 100)}`);
+        : `After the ban, EU shipments of the banned goods to Kyrgyzstan ${grew(1 + a / 100)}` +
+          (bb == null ? "" : `; Kyrgyz imports of the same goods from China ${grew(1 + bb / 100)}`);
       const n = (k) => (S[k] || {}).after_months;
       // Kazakhstan is the comparison: same customs union, same goods, no ban. The difference in points is
       // the change in Kyrgyzstan beyond the change that both countries had.
@@ -2630,9 +2627,10 @@
       const worse = did.filter((x) => x.g - x.z < -10).map((x) => x.what), better = did.filter((x) => x.g - x.z > 10).map((x) => x.what);
       const andW = (q) => q.join(", ").replace(/, ([^,]*)$/, " and $1");
       document.getElementById("ban-did").textContent = did.length
-        ? `Kazakhstan, which the ban does not cover, serves as the control.` +
-          (worse.length ? ` Against it, Kyrgyzstan's ${andW(worse)} did worse` : "") +
-          (better.length ? `${worse.length ? ", and its" : " Against it, Kyrgyzstan's"} ${andW(better)} did better` : "") + (worse.length || better.length ? "." : "")
+        ? `The ban does not apply to Kazakhstan, so Kazakhstan is the comparison.` +
+          (worse.length || better.length ? ` Compared with Kazakhstan, the change for Kyrgyzstan was` : "") +
+          (worse.length ? ` lower for ${andW(worse)}` : "") +
+          (better.length ? `${worse.length ? ", and higher for" : " higher for"} ${andW(better)}` : "") + (worse.length || better.length ? "." : "")
         : "";
       const T = [
         ["Kyrgyzstan against Kazakhstan, same months of 2025", ptCell("EU shipments"), ptCell("imports from China"), ptCell("exports to Russia")],
@@ -2654,8 +2652,8 @@
       );
       document.getElementById("ban-uv").textContent = "";
       document.getElementById("ban-months").textContent =
-        `Post-ban data are still thin: ${n("eu|KG|banned")} months of EU exports, ${n("cn|KG|banned")} of China's and ${n("ru|KG|banned")} of exports to Russia. ` +
-        `Flows under ${moneyK(MIN_BASE_MONTH)} a month beforehand show the change in dollars, not percent.`;
+        `There is little data after the ban: ${n("eu|KG|banned")} months of EU exports, ${n("cn|KG|banned")} months of Chinese exports and ${n("ru|KG|banned")} months of exports to Russia. ` +
+        `Where the flow was under ${moneyK(MIN_BASE_MONTH)} a month before the ban, the change is given in dollars.`;
     }
     const name = (c) => B.summary.names[c];
     const flows = [["eu", "From the EU", "--flow-eu"], ["cn", "From China", "--text-primary"], ["ru", "To Russia", "--flow-ru"]];
@@ -2757,7 +2755,7 @@
       const two = (K.rows[0].now + K.rows[1].now) / K.total;
       document.getElementById("goods-h").textContent = two >= 0.5
         ? `Two kinds of goods, ${nameIn(K.rows[0].code)} and ${nameIn(K.rows[1].code)}, made up ${shareW(two)} of ${K.c}'s sales to Russia in ${yr}`
-        : `${capW(nameIn(K.rows[0].code))} led ${K.c}'s sales to Russia in ${yr}, with ${shareW(K.rows[0].now / K.total)} of the total`;
+        : `${capW(nameIn(K.rows[0].code))} made up ${shareW(K.rows[0].now / K.total)} of ${K.c}'s sales to Russia in ${yr}, the largest share`;
     }
     document.getElementById("goods-sub").textContent = C.filter((x) => x !== K && x.rows.length).map((x) => {
       const t3 = x.rows.slice(0, 3).reduce((t, r) => t + r.now, 0) / x.total;
@@ -2807,7 +2805,7 @@
     const all = Object.values(rowsByTier).flat().sort((a, b) => (b.v[ly] || 0) - (a.v[ly] || 0));
     void all; void total;
     document.getElementById("goods-cap").textContent =
-      `${FLOW[f].label(c)} by code, in millions of ${priceLabel()}. Codes sit in the tiers of the EU list, with each tier's use given in its own row. Within a tier, the trend lines share a scale. Codes worth less than ${cur()}${MIN_BASE}M a year before the war get no multiple (—).`;
+      `${FLOW[f].label(c)} by code, in millions of ${priceLabel()}. Codes are grouped by the tiers of the EU list, and each tier's row gives its use. The trend lines in one tier use the same scale. Codes with less than ${cur()}${MIN_BASE}M a year before the war have no multiple (—).`;
 
     const fmt = (x) => (x == null ? "—" : x === 0 ? "" : x < 0.05 ? "<0.1" : x >= 100 ? x.toFixed(0) : x.toFixed(1));
     const cell = (x) => h("td", { class: x != null && x > 0 && x < 0.05 ? "tiny" : "", text: fmt(x) });
