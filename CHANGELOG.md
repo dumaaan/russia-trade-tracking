@@ -2,6 +2,22 @@
 
 All method changes are listed here with a date, so that readers can see why a number changed.
 
+## 2.0.0 — 2026-12-14
+
+### Changed
+- **Three-page structure:** split the site into `index.html` (Findings: hero route map, four headline
+  findings, EU-to-China shift, EU member states and court cases, April 2026 Kyrgyzstan ban and
+  enforcement timeline, floor-to-ceiling estimate), `explore.html` (Data explorer: code-by-code
+  explorer, bilateral legs, tier-by-tier, code-by-code bars/table, and 16 CSV downloads), and
+  `methods.html` (Tests & evidence: mirror checks, share-of-trade and chapter 84/85/90 controls,
+  blacklisting-wave and sanctions-event tests, government responses, OpenSanctions list, and
+  published cross-checks).
+- **Filter bars:** removed the filter bar from `index.html`, placed it directly above the filtered
+  trade charts on `explore.html`, and kept only Goods and Baseline on `methods.html` (where charts
+  show ratios unaffected by currency or inflation).
+- **Metadata:** updated `README.md` with the four main findings and updated `CITATION.cff` with
+  ORCID, repository URL, and `2.0.0` release metadata.
+
 ## 1.24.0 — 2026-11-24
 
 ### Changed

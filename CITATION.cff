@@ -1,19 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this project or its data, please cite it as below."
-title: "Russia trade tracking: CHPL goods via Central Asia"
+title: "The Central Asian Detour: Russia trade tracking (CHPL goods via Central Asia)"
 type: software
 authors:
   - family-names: Kuandyk
     given-names: Duman
-version: 1.19.0
-date-released: 2026-11-19
+    orcid: "https://orcid.org/0009-0004-4049-5690"
+version: 2.0.0
+date-released: 2026-12-14
 license: MIT
+repository-code: "https://github.com/dumaaan/russia-trade-tracking"
+url: "https://dumaaan.github.io/russia-trade-tracking/"
 keywords:
   - sanctions
   - Russia
+  - European Union
   - Common High Priority List
   - Kazakhstan
   - Kyrgyzstan
+  - Uzbekistan
   - trade data
 references:
   - type: data
