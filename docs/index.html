@@ -4,26 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Central Asian Detour</title>
-  <meta name="description" content="EU exports of battlefield goods (the Common High Priority List) to Kazakhstan and Kyrgyzstan, and those countries' exports of the same goods to Russia, 2019–2025.">
+  <meta name="description" content="How sanctioned battlefield goods reach Russia through Kazakhstan, Kyrgyzstan and Uzbekistan, 2019–2026: the EU-to-China shift, EU border-state shippers, and the April 2026 EU ban on Kyrgyzstan.">
   <meta name="theme-color" content="#EEF1EC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121A25" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
-  <link rel="stylesheet" href="style.css?v=1.41">
+  <link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body>
-<a class="skip" href="#suppliers">Skip to the charts</a>
+<a class="skip" href="#suppliers">Skip to the findings</a>
+
+<nav class="site-nav" aria-label="Site sections">
+  <div class="wrap site-nav-in">
+    <a class="site-brand" href="index.html">The Central Asian detour</a>
+    <ul class="site-links">
+      <li><a href="index.html" aria-current="page">Findings</a></li>
+      <li><a href="explore.html">Explorer</a></li>
+      <li><a href="methods.html">Tests &amp; evidence</a></li>
+    </ul>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="wrap">
     <h1>The Central Asian detour</h1>
-    <p class="dek">Western governments have found 50 kinds of electronics, bearings and machine tools in Russian
-      weapons used in Ukraine. This site calls them battlefield goods. It follows these goods from the EU and
-      China to Kazakhstan, Kyrgyzstan and Uzbekistan, and from these three countries to Russia. The site uses 49
-      of the 50 customs codes. The code for light sensors has no comparable data before 2022.</p>
+    <p class="dek">Western sanctions did not stop battlefield goods from reaching Russia through Kazakhstan, Kyrgyzstan
+      and Uzbekistan. After the 2022–2023 surge, supply shifted from EU border states to China and Hong Kong. In
+      April 2026, the EU's first country export ban cut EU shipments of the two targeted codes to Kyrgyzstan by 89%,
+      while Chinese supply rose and Kyrgyz sales to Russia doubled.</p>
     <p class="data-dates" id="data-dates"></p>
   </div>
+
   <figure class="route wrap" aria-labelledby="route-caption">
     <div class="route-diagram" id="route"></div>
     <div class="route-foot">
@@ -31,32 +43,48 @@
       <figcaption id="route-caption"></figcaption>
     </div>
   </figure>
-  <div class="wrap"><div class="summary" id="summary"></div><div class="summary-note" id="summary-note"></div></div>
-  <nav class="toc wrap" aria-label="Contents">
-    <div class="toc-part"><a class="toc-h" href="#part-moved">Part 1 · What moved</a><ul><li><a href="#suppliers">Overview: in and out</a></li><li><a href="#legs">Both legs, country by country</a></li><li><a href="#members">EU member states</a></li><li><a href="#tiers">Tier by tier</a></li><li><a href="#goods">Code by code</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-records">Part 2 · How reliable the records are</a><ul><li><a href="#mirror">Mirror checks</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-tests">Part 3 · Tests</a><ul><li><a href="#control">Share of all trade</a></li><li><a href="#excess">Against similar goods</a></li><li><a href="#unitvalue">Price per kg</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-enforcement">Part 4 · Enforcement</a><ul><li><a href="#enforce">Enforcement and trade</a></li><li><a href="#responses">Government responses</a></li><li><a href="#cases">EU cases</a></li><li><a href="#designations">Designations</a></li><li><a href="#deseffect">After blacklisting</a></li><li><a href="#events">Sanctions events</a></li><li><a href="#ban">April 2026 ban</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-estimate">Part 5 · Estimate</a><ul><li><a href="#estimate">How much reached Russia</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-explore">Part 6 · Explore</a><ul><li><a href="#explorer">Code explorer</a></li></ul></div>
-    <div class="toc-part"><a class="toc-h" href="#part-check">Checks · Our numbers against published ones</a><ul><li><a href="#checks">Cross-checks</a></li></ul></div>
-  </nav>
+
+  <section class="wrap findings-strip" aria-label="Four main findings">
+    <ol class="findings-grid">
+      <li>
+        <a href="#suppliers">
+          <span class="f-num">67% → 27%</span>
+          <strong class="f-title">China replaced Europe</strong>
+          <span class="f-body">The EU-priced share of Kazakhstan's recorded exports to Russia fell from two-thirds in 2022 to just over a quarter in 2025.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#members">
+          <span class="f-num">×4, then ÷2</span>
+          <strong class="f-title">EU border states pulled back; the rest held</strong>
+          <span class="f-body">The five states bordering Russia or Belarus quadrupled shipments to 2023 and halved them by 2025. The other 22 doubled and stayed flat.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#ban">
+          <span class="f-num">−89% EU · +46% CN</span>
+          <strong class="f-title">The April 2026 ban cut EU sales, not Russian supply</strong>
+          <span class="f-body">After the EU banned two codes to Kyrgyzstan, EU exports collapsed while Chinese supply rose and Kyrgyz sales to Russia doubled.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#estimate">
+          <span class="f-num">$186M – $294M</span>
+          <strong class="f-title">Recorded exports are only the floor</strong>
+          <span class="f-body">In 2025, Kazakhstan reported $186M in sales to Russia; adding missing EU and Chinese imports sets a $294M ceiling ($16M–$131M for Kyrgyzstan).</span>
+        </a>
+      </li>
+    </ol>
+    <details class="table-view findings-summary">
+      <summary>Key numbers table (2019–2025, all 49 codes)</summary>
+      <div class="summary" id="summary"></div>
+      <div class="summary-note" id="summary-note"></div>
+    </details>
+  </section>
 </header>
 
-<div class="filterbar" role="group" aria-label="Filters for every chart on the page">
-  <div class="wrap filterbar-in">
-    <label class="select">Goods
-      <select id="f-basket"></select>
-    </label>
-    <div class="seg" role="radiogroup" aria-label="Currency" id="f-currency"></div>
-    <div class="seg" role="radiogroup" aria-label="Prices" id="f-prices"></div>
-    <div class="seg" role="radiogroup" aria-label="Baseline" id="f-baseline"></div>
-    <p class="filter-note" id="f-note"></p>
-  </div>
-</div>
-
 <main>
-  <div class="part wrap" id="part-moved"><p class="part-label"><span>Part 1</span> What moved</p></div>
+  <div class="part wrap" id="ch-shift"><p class="part-label"><span>1</span> Supply shifted from Europe to China</p></div>
 
   <section class="chapter chapter-wide wrap" id="suppliers" aria-labelledby="sup-h">
     <div class="ch-text">
@@ -64,153 +92,14 @@
       <p class="finding" id="sup-sub"></p>
       <p class="finding">Each panel shows one country. The lines show what the country bought from the EU,
         China and Hong Kong. The orange line shows what the country sold to Russia. The three panels use the same scale.</p>
+      <p class="aside">This site tracks 49 of the 50 customs codes on the EU's Common High Priority List—electronics,
+        bearings and machine tools found in Russian weapons in Ukraine. The code for light sensors has no comparable
+        data before 2022. To slice by tier, currency or individual code, use the <a href="explore.html">Data explorer</a>.</p>
     </div>
     <div class="ch-figure">
       <p class="scope" id="scope-sup"></p>
       <div class="grid4" id="sup-grid"></div>
       <details class="table-view"><summary>Show the numbers</summary><div id="sup-table"></div></details>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="legs" aria-labelledby="flows-h">
-    <div class="ch-text">
-      <h2 id="flows-h">Both legs, country by country</h2>
-      <p class="finding" id="flows-sub"></p>
-      <p class="finding">In each panel, the blue line is what the EU sold to the country and the orange
-        line is what the country sold to Russia, in dollars a year. Each panel has its own scale. The labels at the end
-        of the lines and the table below give the values.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-legs"></p>
-      <div class="grid4" id="flows-grid"></div>
-      <div class="table-wrap"><table class="supertable text-table legs-table" id="flows-sum"></table></div>
-      <ol class="events" id="flows-events" aria-label="Sources for the dates marked on the charts"></ol>
-      <details class="table-view"><summary>Show the numbers</summary><div id="flows-table"></div></details>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="members" aria-labelledby="mem-h">
-    <div class="ch-text">
-      <h2 id="mem-h">Which EU countries ship the goods</h2>
-      <p class="finding" id="mem-sub"></p>
-      <p class="aside">An increase in EU shipments does not prove that the goods went on to Russia. Telecom
-        networks, factories and mines in the three countries also buy these goods. The tooltip on each line gives its
-        largest codes in the peak year. The border states are Estonia, Finland, Latvia, Lithuania and Poland.</p>
-      <p class="aside" id="mem-origin"></p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">All 49 codes · current US dollars · Eurostat Comext, by the member state that ships · filters do not apply</p>
-      <div class="seg" role="radiogroup" aria-label="Route country" id="mem-dest"></div>
-      <p class="mem-cap">EU shipments to the route countries, dollars a year · each panel on its own scale</p>
-      <div class="grid2" id="mem-groups"></div>
-      <div id="mem-plot"></div>
-      <details class="table-view"><summary>Every year, every member state</summary><div id="mem-table"></div></details>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="tiers" aria-labelledby="tiers-h">
-    <div class="ch-text">
-      <h2 id="tiers-h">Tier by tier</h2>
-      <p class="finding" id="tiers-sub"></p>
-      <div class="seg" role="radiogroup" aria-label="Country" id="tiers-country"></div>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-tiers"></p>
-      <div class="legend" id="tiers-legend"></div>
-      <div class="grid3 tiers" id="tiers-grid"></div>
-      <p class="aside">The six charts use the same scale. Each line starts at the tier's pre-war level, so two lines at the same height show the same growth.</p>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="goods" aria-labelledby="goods-h">
-    <div class="ch-text">
-      <h2 id="goods-h">Which goods</h2>
-      <p class="finding" id="goods-sub"></p>
-      <p class="finding">Each bar shows one kind of goods sold to Russia in the latest year, with the
-        largest at the top. The thin mark shows the average year before the war. Each country has its own scale.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-goods"></p>
-      <div class="gb-grid" id="goods-bars"></div>
-      <details class="table-view goods-ref"><summary>Every code, every year</summary>
-        <p class="aside" id="goods-cap"></p>
-        <div class="controls">
-          <div class="seg" role="radiogroup" aria-label="Country" id="goods-country"></div>
-          <div class="seg" role="radiogroup" aria-label="Flow" id="goods-flow"></div>
-        </div>
-        <div class="table-wrap"><table class="supertable goods-table" id="goods-super"></table></div>
-      </details>
-      <p class="src-note">Uses: <a href="https://finance.ec.europa.eu/document/download/5a2494db-d874-4e2b-bf2a-ec5a191d2dc0_en">EU List of Common High Priority Items, February 2024</a>; for 8457.10 and 8517.62, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R0506">Regulation (EU) 2026/506, recital 34</a>.</p>
-    </div>
-  </section>
-
-  <div class="part wrap" id="part-records"><p class="part-label"><span>Part 2</span> How reliable the records are</p></div>
-
-  <section class="chapter chapter-wide wrap" id="mirror" aria-labelledby="mirror-h">
-    <div class="ch-text">
-      <h2 id="mirror-h">Shipments missing from import records</h2>
-      <p class="finding">The EU records goods when they leave the EU. The importing country records the
-        same goods when they arrive. Each line divides the importer's record by the supplier's record: blue for the EU,
-        black for China. A value below 100% means that some shipments are missing from the importer's records.</p>
-      <p class="aside">The two records never match exactly. A shipment sent in December can arrive in January.
-        Importers record goods by the country where they were made. Import values include the cost of freight. For
-        these reasons, each country is compared with its own ratio before the war, and only the gap above that ratio
-        counts as missing. Kazakhstan published no import data by partner for 2020–2022, so its pre-war ratio uses
-        2019 only.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-mirror"></p>
-      <div class="legend" id="mirror-legend"></div>
-      <div class="grid4" id="mirror-chart"></div>
-      <h3 class="ctl-group">Missing shipments</h3>
-      <div class="table-wrap"><table class="supertable" id="mirror-summary"></table></div>
-      <p class="aside" id="mcn-h"></p>
-      <p class="aside">Kazakhstan has no data for 2020–2022 for either supplier. Importers record Chinese
-        goods that travel through Hong Kong as imports from China, and this can put the China line above 100%. The China
-        line always uses all 49 codes. The goods filter changes only the EU line.</p>
-      <details class="table-view"><summary>Show the numbers, EU</summary><div id="mirror-table"></div></details>
-      <details class="table-view"><summary>Show the numbers, China</summary><div id="mcn-table"></div></details>
-    </div>
-  </section>
-
-  <div class="part wrap" id="part-tests"><p class="part-label"><span>Part 3</span> Tests</p></div>
-
-  <section class="chapter chapter-wide wrap" id="control" aria-labelledby="ctl-h">
-    <div class="ch-text">
-      <h2 id="ctl-h">Battlefield goods as a share of all trade</h2>
-      <p class="finding">If the three countries simply traded more with all partners, battlefield goods would keep the same share of their trade. The lines show this share. The left column shows EU sales to each country. The right column shows each country's sales to Russia.</p>
-      <p class="finding">A flat line means that the goods grew at the same rate as all trade. A rising line means that they grew faster. All small lines in the table use the same scale.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-ctl"></p>
-      <div id="ctl-grid"></div>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="excess" aria-labelledby="exc-h">
-    <div class="ch-text">
-      <h2 id="exc-h">Battlefield goods compared with similar goods</h2>
-      <p class="finding" id="exc-sub"></p>
-      <p class="finding">This test compares battlefield goods with the other goods in the same customs
-        chapters: machines (84), electronics (85) and instruments (90). Each line divides the growth of battlefield
-        goods by the growth of the other goods. Above ×1, battlefield goods grew faster.</p>
-      <p class="aside">Many of the other goods in these chapters are also banned for export to Russia. The test
-        therefore compares priority goods with other technical goods. Three countries are too few to show that the
-        customs union causes a difference. Bearings (8482) were most of Kazakhstan's sales to Russia before the war, so
-        each result is given with bearings and without them. Georgia, Azerbaijan and Mongolia sell too little to Russia
-        for this test, so only their EU side is shown. Aircraft (chapter 88) are left out because one aircraft can cost
-        $100–500M.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope" id="scope-exc"></p>
-      <p class="exc-key"><span class="k-solid">all battlefield codes</span><span class="k-tint">without bearings</span> · each line is the growth of battlefield goods divided by the growth of other goods; above ×1, battlefield goods grew faster</p>
-      <div class="ctl-head" aria-hidden="true"><span></span><span>From the EU</span><span>To Russia</span></div>
-      <div class="ctl-rows" id="exc-grid"></div>
-      <h3 class="ctl-group">Growth of battlefield goods divided by growth of other goods, 2022–25</h3>
-      <p class="exc-key"><span class="k-dot">all codes</span><span class="k-hollow">without bearings</span></p>
-      <div id="exc-dots"></div>
-      <details class="table-view"><summary>Show the numbers</summary><div class="table-wrap"><table class="supertable" id="exc-table"></table></div></details>
-      <p class="aside" id="exc-note"></p>
     </div>
   </section>
 
@@ -228,7 +117,7 @@
       <div class="seg" role="radiogroup" aria-label="Year" id="uv-year"></div>
     </div>
     <div class="ch-figure">
-      <p class="scope">The largest listed codes to Russia · current US dollars per kg · filters do not apply</p>
+      <p class="scope">The largest listed codes to Russia · current US dollars per kg</p>
       <p class="exc-key uv-key"><span class="k-eu">from the EU</span><span class="k-cn">from China</span><span class="k-ru">to Russia</span></p>
       <div id="uv-plot"></div>
       <h3 class="ctl-group">Price index: value to Russia divided by the value of the same weight at the supplier's price</h3>
@@ -238,7 +127,64 @@
     </div>
   </section>
 
-  <div class="part wrap" id="part-enforcement"><p class="part-label"><span>Part 4</span> Enforcement</p></div>
+  <div class="part wrap" id="ch-eu"><p class="part-label"><span>2</span> Who ships in the EU—and who prosecutes</p></div>
+
+  <section class="chapter chapter-wide wrap" id="members" aria-labelledby="mem-h">
+    <div class="ch-text">
+      <h2 id="mem-h">Which EU countries ship the goods</h2>
+      <p class="finding" id="mem-sub"></p>
+      <p class="aside">An increase in EU shipments does not prove that the goods went on to Russia. Telecom
+        networks, factories and mines in the three countries also buy these goods. The tooltip on each line gives its
+        largest codes in the peak year. The border states are Estonia, Finland, Latvia, Lithuania and Poland.</p>
+      <p class="aside" id="mem-origin"></p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">All 49 codes · current US dollars · Eurostat Comext, by the member state that ships</p>
+      <div class="seg" role="radiogroup" aria-label="Route country" id="mem-dest"></div>
+      <p class="mem-cap">EU shipments to the route countries, dollars a year · each panel on its own scale</p>
+      <div class="grid2" id="mem-groups"></div>
+      <div id="mem-plot"></div>
+      <details class="table-view"><summary>Every year, every member state</summary><div id="mem-table"></div></details>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="cases" aria-labelledby="case-h">
+    <div class="ch-text">
+      <h2 id="case-h">EU cases that name the route</h2>
+      <p class="finding" id="case-sub"></p>
+      <p class="aside">The cases come from the web pages of authorities and courts, from news reports and
+        from law firms that track European sanctions enforcement. Most sanctions investigations are never made public,
+        and some judgments are not published, so this list is a sample. Goods that only claimed a Central Asian origin
+        and goods sent to Belarus are left out.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">EU member states · enforcement steps from 2023</p>
+      <h3 class="ctl-group">Shipments and cases by member state</h3>
+      <div class="table-wrap" id="case-plot"></div>
+      <h3 class="ctl-group">The cases</h3>
+      <div class="table-wrap"><table class="supertable case-list" id="case-table"></table></div>
+    </div>
+  </section>
+
+  <div class="part wrap" id="ch-enforcement"><p class="part-label"><span>3</span> Did enforcement work?</p></div>
+
+  <section class="chapter chapter-wide wrap" id="ban" aria-labelledby="ban-h">
+    <div class="ch-text">
+      <h2 id="ban-h">The April 2026 EU ban on Kyrgyzstan</h2>
+      <p class="finding">On 23 April 2026 the EU banned sales of machining centres (8457.10) and data
+        transmission equipment (8517.62) to Kyrgyzstan—its first use of the Article 12f anti-circumvention tool. The
+        table compares the monthly average from April 2025 to March 2026 with the monthly average from May 2026. Each
+        small chart shows one row on its own scale, in current US dollars.</p>
+      <p class="finding" id="ban-did"></p>
+      <div class="ban-checks" id="ban-nb"></div>
+      <p class="finding" id="ban-uv"></p>
+      <p class="aside" id="ban-months"></p>
+      <div class="seg" role="radiogroup" aria-label="Goods" id="ban-goods"></div>
+    </div>
+    <div class="ch-figure">
+      <div class="table-wrap"><table class="supertable ban-table" id="ban-super"></table></div>
+    </div>
+  </section>
 
   <section class="chapter chapter-wide wrap" id="enforce" aria-labelledby="enf-h">
     <div class="ch-text">
@@ -247,6 +193,8 @@
       <p class="finding">The line shows each country's monthly sales of battlefield goods to Russia. Each
         mark below the line is one step: a US, UK or EU blacklisting or sanctions package, or an action or statement by
         the country's own government or banks. Hover over a mark to see the step.</p>
+      <p class="aside">The full tables of blacklisting waves, sanctions events, government statements and
+        OpenSanctions entries are on <a href="methods.html#deseffect">Tests &amp; evidence</a>.</p>
     </div>
     <div class="ch-figure">
       <div id="enf-plot"></div>
@@ -262,123 +210,7 @@
     </div>
   </section>
 
-  <section class="chapter chapter-wide wrap" id="responses" aria-labelledby="resp-h">
-    <div class="ch-text">
-      <h2 id="resp-h">What the governments said and did</h2>
-      <p class="finding" id="resp-sub"></p>
-      <p class="finding">Each row is an action or statement about sanctions by a government, central bank
-        or bank in Kazakhstan, Kyrgyzstan or Uzbekistan. Each row is also a mark on the "own government, banks" row of
-        the chart at the start of Part 4. The last column gives the test used in that chart: sales in the six months
-        after the step compared with the six months before, minus the same change for the other two countries.</p>
-      <p class="aside">The sources are news reports of official statements. One measure is known only from a
-        report by Ukrainian intelligence, and the table marks it. The record is a selection of cases, so "first" means
-        the first case in this record. A change in sales after a statement does not prove that the statement caused it.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">Kazakhstan, Kyrgyzstan and Uzbekistan · from January 2022 · listed exports to Russia in current US dollars, each row on its own scale</p>
-      <div class="table-wrap"><table class="supertable" id="resp-table"></table></div>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="cases" aria-labelledby="case-h">
-    <div class="ch-text">
-      <h2 id="case-h">EU cases that name the route</h2>
-      <p class="finding" id="case-sub"></p>
-      <p class="aside">The cases come from the web pages of authorities and courts, from news reports and
-        from law firms that track European sanctions enforcement. Most sanctions investigations are never made public,
-        and some judgments are not published, so this list is a sample. Goods that only claimed a Central Asian origin
-        and goods sent to Belarus are left out.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">EU member states · enforcement steps from 2023 · filters do not apply</p>
-      <h3 class="ctl-group">Shipments and cases by member state</h3>
-      <div class="table-wrap" id="case-plot"></div>
-      <h3 class="ctl-group">The cases</h3>
-      <div class="table-wrap"><table class="supertable case-list" id="case-table"></table></div>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="designations" aria-labelledby="des-h">
-    <div class="ch-text">
-      <h2 id="des-h">Blacklisted organisations</h2>
-      <p class="finding" id="des-sub"></p>
-      <p class="finding">Each month with a blacklisting is a mark on the "US, UK, EU steps" row of the
-        chart at the start of Part 4. The list below gives every organisation.</p>
-      <p class="aside">Source: OpenSanctions (CC BY-NC 4.0), which collects the US Treasury list (OFAC),
-        the US trade list with the BIS Entity List, the EU financial sanctions list and the UK sanctions list. Only
-        listings under Russia-related programmes are used, so terrorism and Global Magnitsky listings are left out. An
-        organisation is included only if Kazakhstan, Kyrgyzstan or Uzbekistan make up at least half of the countries on
-        its entry. For example, a Russian bank with a branch in Kazakhstan is left out. The list below gives any other
-        countries. The OFAC file has no listing date, so for OFAC entries (hollow dots) the date is the day
-        OpenSanctions first saw the entry. Where we can check, this date is within a few days of the listing. The EU
-        file does not include Annex IV, the EU list of companies under export controls, so the count of EU listings is
-        too low.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">Organisations in Kazakhstan, Kyrgyzstan and Uzbekistan · from 24 February 2022 · filters do not apply</p>
-      <details class="table-view"><summary>Show the list</summary><div id="des-table"></div></details>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="deseffect" aria-labelledby="dx-h">
-    <div class="ch-text">
-      <h2 id="dx-h">Sales after blacklistings</h2>
-      <p class="finding" id="dx-sub"></p>
-      <p class="finding" id="dx-pay"></p>
-      <p class="finding">A wave is a month in which a country had a group of new listings. Each wave is the
-        first row of its country in the chart at the start of Part 4. The table below gives a summary.</p>
-      <p class="aside" id="dx-note"></p>
-      <p class="aside">Payment channels are banks, payment and processing firms, brokers, crypto exchanges
-        and crypto or stablecoin issuers. We classify them by name. All other organisations count as trading and other
-        firms. Sber Vostok (Kazakhstan) counts as a payment channel only because its name shows that it belongs to the
-        Sberbank group. A wave with at least one payment channel is a payment-channel wave.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">From September 2022 · listed exports to Russia, recorded by the exporting country · filters do not apply</p>
-      <div class="table-wrap"><table class="supertable" id="dx-table"></table></div>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="events" aria-labelledby="ev-h">
-    <div class="ch-text">
-      <h2 id="ev-h">Sanctions events, 2023–2026</h2>
-      <p class="finding" id="ev-sub"></p>
-      <p class="finding">Each sanctions event has the same test. We compare average monthly sales in the six
-        months after the event with the six months before. The month of the event is left out. The table then gives
-        three checks: whether sales of battlefield goods fell, whether trade moved to other codes under the same HS4
-        heading, and whether trade moved to other countries.</p>
-      <p class="aside">An event aimed at one country is compared with the other two countries. An event
-        that applied to all three countries is compared with EU sales to Türkiye, the UAE, Georgia and Azerbaijan. Where
-        sales were under $50k a month before the event, the change is given in dollars. Other things also change in the
-        same months, so a fall after an event does not prove that the event caused it. Kazakhstan's figures for 2024
-        come from its statistics bureau, because Comtrade has only January and February. Events aimed at one country
-        also appear in the chart at the start of Part 4, with the same test as all other steps.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">All 49 codes · current US dollars · filters do not apply</p>
-      <div class="table-wrap"><table class="supertable" id="ev-table"></table></div>
-    </div>
-  </section>
-
-  <section class="chapter chapter-wide wrap" id="ban" aria-labelledby="ban-h">
-    <div class="ch-text">
-      <h2 id="ban-h">The April 2026 EU ban on Kyrgyzstan</h2>
-      <p class="finding">On 23 April 2026 the EU banned sales of machining centres (8457.10) and data
-        transmission equipment (8517.62) to Kyrgyzstan. The table compares the monthly average from April 2025 to March
-        2026 with the monthly average from May 2026. Each small chart shows one row on its own scale. Values are in
-        current US dollars. The filters at the top do not apply.</p>
-      <p class="finding" id="ban-did"></p>
-      <div class="ban-checks" id="ban-nb"></div>
-      <p class="finding" id="ban-uv"></p>
-      <p class="aside" id="ban-months"></p>
-      <div class="seg" role="radiogroup" aria-label="Goods" id="ban-goods"></div>
-    </div>
-    <div class="ch-figure">
-      <div class="table-wrap"><table class="supertable ban-table" id="ban-super"></table></div>
-    </div>
-  </section>
-
-  <div class="part wrap" id="part-estimate"><p class="part-label"><span>Part 5</span> How much reached Russia</p></div>
+  <div class="part wrap" id="ch-estimate"><p class="part-label"><span>4</span> How much reached Russia</p></div>
 
   <section class="chapter chapter-wide wrap" id="estimate" aria-labelledby="est-h">
     <div class="ch-text">
@@ -394,58 +226,27 @@
       <p class="aside" id="est-note"></p>
     </div>
     <div class="ch-figure">
-      <p class="scope">All 49 codes · current US dollars · one linear scale · filters do not apply</p>
+      <p class="scope">All 49 codes · current US dollars · one linear scale</p>
       <p class="exc-key est-key"><span class="k-rec">recorded</span><span class="k-gap">plus missing imports (ceiling)</span><span class="k-seller">Russia's records of Kyrgyz sellers, Jan–Oct 2023</span></p>
       <div id="est-plot"></div>
       <div class="table-wrap"><table class="supertable" id="est-table"></table></div>
     </div>
   </section>
 
-  <div class="part wrap" id="part-explore"><p class="part-label"><span>Part 6</span> One code, the whole route</p></div>
-
-  <section class="chapter chapter-wide wrap" id="explorer" aria-labelledby="xp-h">
-    <div class="ch-text">
-      <h2 id="xp-h">Code explorer</h2>
-      <label class="select xp-select">Code <select id="xp-code" aria-label="Choose a code"></select></label>
-      <p class="finding" id="xp-what"></p>
-      <div class="xp-weapons" id="xp-weapons"></div>
-      <p class="finding" id="xp-sub"></p>
-      <p class="aside">All values here are for one code, in current US dollars. The filters do not apply.
-        Exports from China and Hong Kong come from their own records. Recorded imports come from the records of the
-        route country. If the ratio of recorded imports to the supplier's exports moves far from its pre-war level,
-        shipments are missing from the importer's records, or the importer recorded them under another code or country
-        of origin.</p>
-    </div>
-    <div class="ch-figure">
-      <p class="scope">One code · current US dollars · one log scale for the three countries · a year with no trade is a break in the line</p>
-      <p class="exc-key xp-key"><span class="k-eu">from the EU</span><span class="k-cn">from China</span><span class="k-hk">from Hong Kong</span><span class="k-ru">to Russia</span></p>
-      <div class="grid4" id="xp-grid"></div>
-      <h3 class="ctl-group" id="xp-mirror-h">Recorded imports against the supplier's exports</h3>
-      <div class="table-wrap"><table class="supertable" id="xp-mirror"></table></div>
-      <p class="aside">For a single code, the two sides often record the same goods under different
-        codes. For example, chips can be recorded under 8542.31, 8542.39 or 8471. A ratio far from 100% can therefore
-        come from different coding. The totals for all codes in Part 2 are more reliable. No ratio is shown where the
-        supplier shipped less than $100k a year. Kazakhstan's pre-war ratio uses 2019 only.</p>
-      <h3 class="ctl-group" id="xp-uv-h">Price per kg</h3>
-      <div class="table-wrap"><table class="supertable" id="xp-uv"></table></div>
-      <div id="xp-ban"></div>
-      <div id="xp-hs10"></div>
-      <details class="table-view"><summary>Show the numbers</summary><div id="xp-table"></div></details>
+  <section class="wrap next-pages" aria-label="Explore further">
+    <div class="next-grid">
+      <a class="next-item" href="explore.html">
+        <span class="next-kicker">Data explorer</span>
+        <strong>Slice by code, tier, currency or 10-digit line →</strong>
+        <span>Inspect any of the 49 HS codes across all legs, see which weapons use it, compare tiers, or download the raw CSVs.</span>
+      </a>
+      <a class="next-item" href="methods.html">
+        <span class="next-kicker">Tests &amp; evidence</span>
+        <strong>Mirror checks, controls, enforcement logs and cross-checks →</strong>
+        <span>See missing-import checks, excess-growth controls against chapters 84/85/90, every blacklisted firm, and checks against published studies.</span>
+      </a>
     </div>
   </section>
-
-  <div class="part wrap" id="part-check"><p class="part-label"><span>Checks</span> Our numbers against published ones</p></div>
-
-  <section class="chapter chapter-wide wrap" id="checks" aria-labelledby="xc-h">
-    <div class="ch-text">
-      <h2 id="xc-h">Our numbers agree with published numbers that measure the same thing</h2>
-      <p class="finding">The table puts our figures next to published figures. Our figures always use all 49 codes in current US dollars. The filters do not apply.</p>
-    </div>
-    <div class="ch-figure">
-      <div class="table-wrap"><table class="xc" id="xc-table"></table></div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="foot wrap">
@@ -458,6 +259,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="map/world.js?v=1"></script>
 <script src="data.js?v=1.29"></script>
-<script src="app.js?v=1.81"></script>
+<script src="app.js?v=2.0"></script>
 </body>
 </html>

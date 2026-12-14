@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data explorer · The Central Asian Detour</title>
+  <meta name="description" content="Explore all 49 Common High Priority List codes, tiers, bilateral legs, Kazakhstan 10-digit customs lines, and downloadable CSVs.">
+  <meta name="theme-color" content="#EEF1EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121A25" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+<a class="skip" href="#explorer">Skip to the explorer</a>
+
+<nav class="site-nav" aria-label="Site sections">
+  <div class="wrap site-nav-in">
+    <a class="site-brand" href="index.html">The Central Asian detour</a>
+    <ul class="site-links">
+      <li><a href="index.html">Findings</a></li>
+      <li><a href="explore.html" aria-current="page">Explorer</a></li>
+      <li><a href="methods.html">Tests &amp; evidence</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="wrap">
+    <h1>Data explorer</h1>
+    <p class="dek">Inspect any of the 49 customs codes across the full route, compare bilateral legs and CHPL tiers
+      under your own currency, inflation and baseline choices, or download the underlying CSV tables.</p>
+    <p class="data-dates" id="data-dates"></p>
+    <nav class="sub-jump" aria-label="On this page">
+      <a href="#explorer">Code explorer</a>
+      <a href="#legs">Both legs</a>
+      <a href="#tiers">Tier by tier</a>
+      <a href="#goods">Which goods</a>
+      <a href="#downloads">CSV downloads</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="chapter chapter-wide wrap" id="explorer" aria-labelledby="xp-h">
+    <div class="ch-text">
+      <h2 id="xp-h">Code explorer</h2>
+      <label class="select xp-select">Code <select id="xp-code" aria-label="Choose a code"></select></label>
+      <p class="finding" id="xp-what"></p>
+      <div class="xp-weapons" id="xp-weapons"></div>
+      <p class="finding" id="xp-sub"></p>
+      <p class="aside">All values here are for one code, in current US dollars.
+        Exports from China and Hong Kong come from their own records. Recorded imports come from the records of the
+        route country. If the ratio of recorded imports to the supplier's exports moves far from its pre-war level,
+        shipments are missing from the importer's records, or the importer recorded them under another code or country
+        of origin.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">One code · current US dollars · one log scale for the three countries · a year with no trade is a break in the line</p>
+      <p class="exc-key xp-key"><span class="k-eu">from the EU</span><span class="k-cn">from China</span><span class="k-hk">from Hong Kong</span><span class="k-ru">to Russia</span></p>
+      <div class="grid4" id="xp-grid"></div>
+      <h3 class="ctl-group" id="xp-mirror-h">Recorded imports against the supplier's exports</h3>
+      <div class="table-wrap"><table class="supertable" id="xp-mirror"></table></div>
+      <p class="aside">For a single code, the two sides often record the same goods under different
+        codes. For example, chips can be recorded under 8542.31, 8542.39 or 8471. A ratio far from 100% can therefore
+        come from different coding. The totals for all codes on <a href="methods.html#mirror">Tests &amp; evidence</a>
+        are more reliable. No ratio is shown where the supplier shipped less than $100k a year. Kazakhstan's pre-war
+        ratio uses 2019 only.</p>
+      <h3 class="ctl-group" id="xp-uv-h">Price per kg</h3>
+      <div class="table-wrap"><table class="supertable" id="xp-uv"></table></div>
+      <div id="xp-ban"></div>
+      <div id="xp-hs10"></div>
+      <details class="table-view"><summary>Show the numbers</summary><div id="xp-table"></div></details>
+    </div>
+  </section>
+
+  <div class="filterbar" role="group" aria-label="Filters for the trade charts below">
+    <div class="wrap filterbar-in">
+      <label class="select">Goods
+        <select id="f-basket"></select>
+      </label>
+      <div class="seg" role="radiogroup" aria-label="Currency" id="f-currency"></div>
+      <div class="seg" role="radiogroup" aria-label="Prices" id="f-prices"></div>
+      <div class="seg" role="radiogroup" aria-label="Baseline" id="f-baseline"></div>
+      <p class="filter-note" id="f-note"></p>
+    </div>
+  </div>
+
+  <section class="chapter chapter-wide wrap" id="legs" aria-labelledby="flows-h">
+    <div class="ch-text">
+      <h2 id="flows-h">Both legs, country by country</h2>
+      <p class="finding" id="flows-sub"></p>
+      <p class="finding">In each panel, the blue line is what the EU sold to the country and the orange
+        line is what the country sold to Russia, in dollars a year. Each panel has its own scale. The labels at the end
+        of the lines and the table below give the values.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-legs"></p>
+      <div class="grid4" id="flows-grid"></div>
+      <div class="table-wrap"><table class="supertable text-table legs-table" id="flows-sum"></table></div>
+      <ol class="events" id="flows-events" aria-label="Sources for the dates marked on the charts"></ol>
+      <details class="table-view"><summary>Show the numbers</summary><div id="flows-table"></div></details>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="tiers" aria-labelledby="tiers-h">
+    <div class="ch-text">
+      <h2 id="tiers-h">Tier by tier</h2>
+      <p class="finding" id="tiers-sub"></p>
+      <div class="seg" role="radiogroup" aria-label="Country" id="tiers-country"></div>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-tiers"></p>
+      <div class="legend" id="tiers-legend"></div>
+      <div class="grid3 tiers" id="tiers-grid"></div>
+      <p class="aside">The six charts use the same scale. Each line starts at the tier's pre-war level, so two lines at the same height show the same growth.</p>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="goods" aria-labelledby="goods-h">
+    <div class="ch-text">
+      <h2 id="goods-h">Which goods</h2>
+      <p class="finding" id="goods-sub"></p>
+      <p class="finding">Each bar shows one kind of goods sold to Russia in the latest year, with the
+        largest at the top. The thin mark shows the average year before the war. Each country has its own scale.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-goods"></p>
+      <div class="gb-grid" id="goods-bars"></div>
+      <details class="table-view goods-ref"><summary>Every code, every year</summary>
+        <p class="aside" id="goods-cap"></p>
+        <div class="controls">
+          <div class="seg" role="radiogroup" aria-label="Country" id="goods-country"></div>
+          <div class="seg" role="radiogroup" aria-label="Flow" id="goods-flow"></div>
+        </div>
+        <div class="table-wrap"><table class="supertable goods-table" id="goods-super"></table></div>
+      </details>
+      <p class="src-note">Uses: <a href="https://finance.ec.europa.eu/document/download/5a2494db-d874-4e2b-bf2a-ec5a191d2dc0_en">EU List of Common High Priority Items, February 2024</a>; for 8457.10 and 8517.62, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32026R0506">Regulation (EU) 2026/506, recital 34</a>.</p>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="downloads" aria-labelledby="dl-h">
+    <div class="ch-text">
+      <h2 id="dl-h">Download the data</h2>
+      <p class="finding">Every table behind the charts is published as plain CSV. Code is MIT-licensed; data remain under the terms of their original sources (Eurostat, UN Comtrade, Kazakhstan BNS, OpenSanctions, ECB).</p>
+    </div>
+    <div class="ch-figure">
+      <ul class="downloads downloads-grid">
+        <li><a href="data/trade_totals.csv">trade_totals.csv</a><span>Annual totals by flow and route country, 2019–2025</span></li>
+        <li><a href="data/trade_by_code.csv">trade_by_code.csv</a><span>Annual trade by 6-digit HS code, flow and country</span></li>
+        <li><a href="data/suppliers.csv">suppliers.csv</a><span>EU, China and Hong Kong exports of listed codes</span></li>
+        <li><a href="data/eu_members.csv">eu_members.csv</a><span>EU exports by member state, route country, code and year</span></li>
+        <li><a href="data/ban_monthly.csv">ban_monthly.csv</a><span>Monthly series around the April 2026 EU ban on Kyrgyzstan</span></li>
+        <li><a href="data/estimate.csv">estimate.csv</a><span>Recorded exports to Russia and missing-import ceilings</span></li>
+        <li><a href="data/unit_values.csv">unit_values.csv</a><span>Price per kg by leg, country, code and year</span></li>
+        <li><a href="data/mirror_cn.csv">mirror_cn.csv</a><span>China exports against route countries' recorded imports</span></li>
+        <li><a href="data/excess.csv">excess.csv</a><span>Battlefield goods compared with other goods in chapters 84, 85 and 90</span></li>
+        <li><a href="data/control.csv">control.csv</a><span>Battlefield goods as a share of total trade</span></li>
+        <li><a href="data/designations.csv">designations.csv</a><span>Blacklisted organisations in KZ, KG and UZ (OpenSanctions)</span></li>
+        <li><a href="data/eu_enforcement_cases.csv">eu_enforcement_cases.csv</a><span>Curated EU court and enforcement cases naming the route</span></li>
+        <li><a href="data/government_responses.csv">government_responses.csv</a><span>Curated government and bank statements and measures</span></li>
+        <li><a href="data/events_monthly.csv">events_monthly.csv</a><span>Monthly trade series for sanctions event tests</span></li>
+        <li><a href="data/bns_kz_hs10.csv">bns_kz_hs10.csv</a><span>Kazakhstan's 10-digit exports to Russia (Bureau of National Statistics)</span></li>
+        <li><a href="data/chpl_hs_codes.csv">chpl_hs_codes.csv</a><span>The 50 Common High Priority List HS codes and tiers</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p id="built"></p>
+  <p><a href="https://github.com/dumaaan/russia-trade-tracking">Code and data on GitHub</a></p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+<script src="data.js?v=1.29"></script>
+<script src="app.js?v=2.0"></script>
+</body>
+</html>

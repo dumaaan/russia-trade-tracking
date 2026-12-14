@@ -423,6 +423,7 @@
 
   // ---------- controls ----------
   function seg(container, options, get, onChange) {
+    if (!container) return;
     const render = () => {
       container.replaceChildren(...options.map((o) => {
         const b = h("button", { type: "button", role: "radio", "aria-checked": String(o.value === get()), text: o.label });
@@ -774,7 +775,7 @@
       [`Exported by the three to Russia, on record, ${yr}`, usd(toRu)],
       excess > 0 ? [`EU shipments missing from their import records, 2022–${yr} in total, beyond the pre-war gap`, usd(excess)] : null,
       cnGap ? [`China's shipments missing the same way, ${yr}`, usd(cnGap)] : null,
-      kg ? [h("span", {}, [`Through Kyrgyzstan, ${yr}: on record, and the ceiling if every missing arrival went on (`, h("a", { href: "#estimate", text: "Part 5" }), `)`]), `${usd(kg[0])} – ${usd(kg[1])}`] : null,
+      kg ? [h("span", {}, [`Through Kyrgyzstan, ${yr}: on record, and the ceiling if every missing arrival went on (`, h("a", { href: "#estimate", text: "Chapter 4" }), `)`]), `${usd(kg[0])} – ${usd(kg[1])}`] : null,
     ].filter(Boolean);
     if (note) note.replaceChildren(
       h("p", { text: lede }),
@@ -1692,7 +1693,7 @@
         "Source of the Russian customs data: ",
         h("a", { href: S.source, target: "_blank", rel: "noopener", text: "KSE, “Challenges of Export Controls Enforcement” (January 2024), Appendix 3" }),
         ". KSE states that these records do not include all trade inside the EAEU, so they cannot measure the physical movement of goods through Kazakhstan or Kyrgyzstan. " +
-        "The missing imports come from the mirror checks in Part 2. Kazakhstan has no import data for 2022, so it has no ceiling for that year. The ceiling assumes that every missing shipment went on to Russia. Some shipments may have stayed in the country without a record, so the true value is below the ceiling. " +
+        "The missing imports come from the mirror checks (Tests & evidence). Kazakhstan has no import data for 2022, so it has no ceiling for that year. The ceiling assumes that every missing shipment went on to Russia. Some shipments may have stayed in the country without a record, so the true value is below the ceiling. " +
         "Uzbekistan's ceiling is high because its recorded imports from China fell far below its pre-war ratio, which was above 100%. Part of this fall may come from a change in how Uzbekistan records the country of origin. ",
         ...(() => {
           // Hong Kong is not a leg of the ceiling: its largest year to one country, as a known gap.
@@ -1908,8 +1909,8 @@
           h("td", { class: "spark-cell" }, sparkline(m.map((r) => r[4]), { color: col, mark: m.map((r) => r[3]).indexOf(B.transition) })),
           h("td", { text: s.year_ago_avg != null ? moneyK(s.year_ago_avg) : "—" }), h("td", { text: s.after_avg != null ? moneyK(s.after_avg) : "—" }), h("td", { class: "chg", text: ch })]));
       }
-      // folded: Part 4 has the ban table for the two codes together; this is the one-code detail
-      banBox.replaceChildren(h("details", { class: "table-view" }, [h("summary", { text: "The April 2026 EU ban, this code only (Part 4 has both codes together)" }),
+      // folded: Findings has the ban table for the two codes together; this is the one-code detail
+      banBox.replaceChildren(h("details", { class: "table-view" }, [h("summary", { text: "The April 2026 EU ban, this code only (Findings has both codes together)" }),
         h("div", { class: "table-wrap" }, h("table", { class: "supertable" }, [
           h("thead", {}, h("tr", {}, ["", "Months (line: the ban)", "Same months of 2025, a month", "After the ban, a month", "Change"].map((t) => h("th", { text: t })))),
           h("tbody", {}, rowsB)]))]));
@@ -2099,7 +2100,7 @@
       const diff = members.filter((m) => ex[m] != null && I[`${m}|${ky}`] != null).map((m) => ({ m, e: ex[m], i: I[`${m}|${ky}`] }));
       const less = diff.sort((a, b) => (b.e - b.i) - (a.e - a.i))[0], more = [...diff].sort((a, b) => (b.i - b.e) - (a.i - a.e))[0];
       document.getElementById("mem-origin").textContent = less && more && isFinite(ky)
-        ? `The importers' records cannot be compared with EU records for each member state. Importers record goods by the country where the goods were made. The EU records goods by the member state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} of imports from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. Part 2 compares the two records for the EU as a whole. At that level, the shipping state does not matter.`
+        ? `The importers' records cannot be compared with EU records for each member state. Importers record goods by the country where the goods were made. The EU records goods by the member state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} of imports from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. Tests & evidence compares the two records for the EU as a whole. At that level, the shipping state does not matter.`
         : "";
     }
 
@@ -2916,13 +2917,16 @@
   }
 
   // ---------- wire up ----------
+  const has = (id) => !!document.getElementById(id);
   const basketSel = document.getElementById("f-basket");
-  basketSel.replaceChildren(
-    h("option", { value: "all", text: "All 49 codes" }),
-    ...Object.entries(TIER_NAMES).map(([k, v]) => h("option", { value: k, text: v })),
-    h("option", { value: "art12f", text: "The two EU-ban codes (8457.10, 8517.62)" }),
-  );
-  basketSel.addEventListener("change", () => { state.basket = basketSel.value; renderFiltered(); });
+  if (basketSel) {
+    basketSel.replaceChildren(
+      h("option", { value: "all", text: "All 49 codes" }),
+      ...Object.entries(TIER_NAMES).map(([k, v]) => h("option", { value: k, text: v })),
+      h("option", { value: "art12f", text: "The two EU-ban codes (8457.10, 8517.62)" }),
+    );
+    basketSel.addEventListener("change", () => { state.basket = basketSel.value; renderFiltered(); });
+  }
   seg(document.getElementById("f-currency"), [{ value: "USD", label: "USD" }, { value: "EUR", label: "EUR" }], () => state.currency, (v) => { state.currency = v; renderFiltered(); });
   seg(document.getElementById("f-prices"), [{ value: "real", label: `${REF_YEAR} prices` }, { value: "nominal", label: "Current prices" }], () => state.prices, (v) => { state.prices = v; renderFiltered(); });
   seg(document.getElementById("f-baseline"), [{ value: "avg", label: "Base 2019–21" }, { value: "2021", label: "Base 2021" }], () => state.baseline, (v) => { state.baseline = v; renderFiltered(); });
@@ -2942,6 +2946,8 @@
         for (const r of byTier[t]) g.appendChild(h("option", { value: r.hs6, text: `${fmtCode(r.hs6)} ${SHORT[r.hs6] || r.description}` }));
         sel.appendChild(g);
       }
+      const qCode = new URLSearchParams(window.location.search).get("code");
+      if (qCode && chplByCode[qCode] && !D.excluded.includes(qCode)) state.xpCode = qCode;
       sel.value = state.xpCode;
       sel.addEventListener("change", () => { state.xpCode = sel.value; codeExplorer(); });
       // a code in the goods table opens it here
@@ -2969,7 +2975,8 @@
       (B && B.comext_updated ? `. EU data as Eurostat published it on ${new Date(B.comext_updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}` : "") +
       `. Built ${D.built}.`;
   }
-  document.getElementById("built").textContent =
+  const builtEl = document.getElementById("built");
+  if (builtEl) builtEl.textContent =
     `Site built ${D.built}. Sources: Eurostat Comext (DS-045409), UN Comtrade, Kazakhstan Bureau of National Statistics, OpenSanctions (CC BY-NC 4.0), ECB exchange rates, European Commission CHPL list (Feb 2024). Code: MIT licence.`;
 
   // A line above each chart that the filters change, so the reader sees what it shows.
@@ -2984,31 +2991,42 @@
     set("scope-tiers", ["Each tier separately (goods filter does not apply)", money, base]);
     set("scope-goods", [goods, money, base]);
   }
-  function renderFiltered() {
-    document.getElementById("f-note").textContent = `The filters apply to every chart with a filter line above it. Prices: ${state.prices === "real" ? `${state.currency === "EUR" ? "euro-area HICP" : "US consumer prices (CPI-U)"}, ${REF_YEAR} = 100` : "as recorded each year"}.`;
-    scopes();
-    routeAll(); flows(); mirror(); tiers(); goods(); goodsBars();
-    if (D.mirrorCn) mirrorChina();
-    if (D.unitValues) uvStudy();
-    if (D.designations) designationStudy();
-    if (D.responses) responsesStudy();
-    if (D.cases) casesStudy();
-    if (D.members) membersStudy();
-    if (D.designationEffect) designationEffect();
-    enforcementTimeline();
-    if (D.estimate) estimateStudy();
-    codeExplorer();
-    if (D.eventStudy) eventStudy();
-    if (D.ban) banStudy();
-    if (D.control) controlStudy();
-    if (D.excess) excessStudy();
-    if (D.suppliers) supplierStudy();
-    summaryBox();
+  function renderPresent(forResize = false) {
+    if (has("route")) routeAll();
+    if (has("flows-grid")) flows();
+    if (has("mirror-chart")) mirror();
+    if (has("tiers-grid")) tiers();
+    if (!forResize && has("goods-super")) goods();
+    if (!forResize && has("goods-bars")) goodsBars();
+    if (D.mirrorCn && has("mcn-table")) mirrorChina();
+    if (D.unitValues && has("uv-plot")) uvStudy();
+    if (D.designations && has("des-table")) designationStudy();
+    if (D.responses && has("resp-table")) responsesStudy();
+    if (D.cases && has("case-plot")) casesStudy();
+    if (D.members && has("mem-plot")) membersStudy();
+    if (D.designationEffect && has("dx-table")) designationEffect();
+    if (has("enf-plot")) enforcementTimeline();
+    if (D.estimate && has("est-plot")) estimateStudy();
+    if (has("xp-grid")) codeExplorer();
+    if (D.eventStudy && has("ev-table")) eventStudy();
+    if (D.ban && has("ban-super")) banStudy();
+    if (D.control && has("ctl-grid")) controlStudy();
+    if (D.excess && has("exc-grid")) excessStudy();
+    if (D.suppliers && has("sup-grid")) supplierStudy();
+    if (!forResize && has("summary")) summaryBox();
   }
-  function renderAll() { renderFiltered(); crossChecks(); }
+  function renderFiltered() {
+    const fn = document.getElementById("f-note");
+    if (fn) fn.textContent = has("f-prices")
+      ? `The filters apply to every chart below. Prices: ${state.prices === "real" ? `${state.currency === "EUR" ? "euro-area HICP" : "US consumer prices (CPI-U)"}, ${REF_YEAR} = 100` : "as recorded each year"}.`
+      : "Applies to the mirror-check and share-of-trade charts below (ratios do not depend on currency or inflation).";
+    scopes();
+    renderPresent(false);
+  }
+  function renderAll() { renderFiltered(); if (has("xc-table")) crossChecks(); }
   renderAll();
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { route.paths = null; routeAll(); flows(); mirror(); tiers(); if (D.mirrorCn) mirrorChina(); if (D.unitValues) uvStudy(); if (D.designations) designationStudy(); if (D.responses) responsesStudy(); if (D.cases) casesStudy(); if (D.members) membersStudy(); if (D.designationEffect) designationEffect(); enforcementTimeline(); if (D.estimate) estimateStudy(); codeExplorer(); if (D.eventStudy) eventStudy(); if (D.ban) banStudy(); if (D.control) controlStudy(); if (D.excess) excessStudy(); if (D.suppliers) supplierStudy(); }, 120); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { route.paths = null; renderPresent(true); }, 120); });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { route.paths = null; renderAll(); });
   window.addEventListener("scroll", hideTip, { passive: true });
 })();

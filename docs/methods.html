@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests &amp; evidence · The Central Asian Detour</title>
+  <meta name="description" content="Mirror trade checks, statistical controls, blacklisting wave tests, government responses, OpenSanctions records, and cross-checks against published studies.">
+  <meta name="theme-color" content="#EEF1EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121A25" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=2.0">
+</head>
+<body>
+<a class="skip" href="#mirror">Skip to the tests</a>
+
+<nav class="site-nav" aria-label="Site sections">
+  <div class="wrap site-nav-in">
+    <a class="site-brand" href="index.html">The Central Asian detour</a>
+    <ul class="site-links">
+      <li><a href="index.html">Findings</a></li>
+      <li><a href="explore.html">Explorer</a></li>
+      <li><a href="methods.html" aria-current="page">Tests &amp; evidence</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="wrap">
+    <h1>Tests and evidence</h1>
+    <p class="dek">How reliable the trade records are, whether battlefield goods outpaced similar goods, how
+      individual blacklistings and sanctions events tested out, and how our figures compare with published studies.</p>
+    <p class="data-dates" id="data-dates"></p>
+    <nav class="sub-jump" aria-label="On this page">
+      <a href="#mirror">Mirror checks</a>
+      <a href="#control">Share of all trade</a>
+      <a href="#excess">Against similar goods</a>
+      <a href="#deseffect">After blacklisting</a>
+      <a href="#events">Sanctions events</a>
+      <a href="#responses">Government responses</a>
+      <a href="#designations">Blacklisted firms</a>
+      <a href="#checks">Cross-checks</a>
+    </nav>
+  </div>
+</header>
+
+<div class="filterbar" role="group" aria-label="Filters for the mirror and control charts">
+  <div class="wrap filterbar-in">
+    <label class="select">Goods
+      <select id="f-basket"></select>
+    </label>
+    <div class="seg" role="radiogroup" aria-label="Baseline" id="f-baseline"></div>
+    <p class="filter-note" id="f-note"></p>
+  </div>
+</div>
+
+<main>
+  <div class="part wrap" id="part-records"><p class="part-label"><span>A</span> Record reliability</p></div>
+
+  <section class="chapter chapter-wide wrap" id="mirror" aria-labelledby="mirror-h">
+    <div class="ch-text">
+      <h2 id="mirror-h">Shipments missing from import records</h2>
+      <p class="finding">The EU records goods when they leave the EU. The importing country records the
+        same goods when they arrive. Each line divides the importer's record by the supplier's record: blue for the EU,
+        black for China. A value below 100% means that some shipments are missing from the importer's records.</p>
+      <p class="aside">The two records never match exactly. A shipment sent in December can arrive in January.
+        Importers record goods by the country where they were made. Import values include the cost of freight. For
+        these reasons, each country is compared with its own ratio before the war, and only the gap above that ratio
+        counts as missing. Kazakhstan published no import data by partner for 2020–2022, so its pre-war ratio uses
+        2019 only.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-mirror"></p>
+      <div class="legend" id="mirror-legend"></div>
+      <div class="grid4" id="mirror-chart"></div>
+      <h3 class="ctl-group">Missing shipments</h3>
+      <div class="table-wrap"><table class="supertable" id="mirror-summary"></table></div>
+      <p class="aside" id="mcn-h"></p>
+      <p class="aside">Kazakhstan has no data for 2020–2022 for either supplier. Importers record Chinese
+        goods that travel through Hong Kong as imports from China, and this can put the China line above 100%. The China
+        line always uses all 49 codes. The goods filter changes only the EU line.</p>
+      <details class="table-view"><summary>Show the numbers, EU</summary><div id="mirror-table"></div></details>
+      <details class="table-view"><summary>Show the numbers, China</summary><div id="mcn-table"></div></details>
+    </div>
+  </section>
+
+  <div class="part wrap" id="part-tests"><p class="part-label"><span>B</span> Statistical controls</p></div>
+
+  <section class="chapter chapter-wide wrap" id="control" aria-labelledby="ctl-h">
+    <div class="ch-text">
+      <h2 id="ctl-h">Battlefield goods as a share of all trade</h2>
+      <p class="finding">If the three countries simply traded more with all partners, battlefield goods would keep the same share of their trade. The lines show this share. The left column shows EU sales to each country. The right column shows each country's sales to Russia.</p>
+      <p class="finding">A flat line means that the goods grew at the same rate as all trade. A rising line means that they grew faster. All small lines in the table use the same scale.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-ctl"></p>
+      <div id="ctl-grid"></div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="excess" aria-labelledby="exc-h">
+    <div class="ch-text">
+      <h2 id="exc-h">Battlefield goods compared with similar goods</h2>
+      <p class="finding" id="exc-sub"></p>
+      <p class="finding">This test compares battlefield goods with the other goods in the same customs
+        chapters: machines (84), electronics (85) and instruments (90). Each line divides the growth of battlefield
+        goods by the growth of the other goods. Above ×1, battlefield goods grew faster.</p>
+      <p class="aside">Many of the other goods in these chapters are also banned for export to Russia. The test
+        therefore compares priority goods with other technical goods. Three countries are too few to show that the
+        customs union causes a difference. Bearings (8482) were most of Kazakhstan's sales to Russia before the war, so
+        each result is given with bearings and without them. Georgia, Azerbaijan and Mongolia sell too little to Russia
+        for this test, so only their EU side is shown. Aircraft (chapter 88) are left out because one aircraft can cost
+        $100–500M.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope" id="scope-exc"></p>
+      <p class="exc-key"><span class="k-solid">all battlefield codes</span><span class="k-tint">without bearings</span> · each line is the growth of battlefield goods divided by the growth of other goods; above ×1, battlefield goods grew faster</p>
+      <div class="ctl-head" aria-hidden="true"><span></span><span>From the EU</span><span>To Russia</span></div>
+      <div class="ctl-rows" id="exc-grid"></div>
+      <h3 class="ctl-group">Growth of battlefield goods divided by growth of other goods, 2022–25</h3>
+      <p class="exc-key"><span class="k-dot">all codes</span><span class="k-hollow">without bearings</span></p>
+      <div id="exc-dots"></div>
+      <details class="table-view"><summary>Show the numbers</summary><div class="table-wrap"><table class="supertable" id="exc-table"></table></div></details>
+      <p class="aside" id="exc-note"></p>
+    </div>
+  </section>
+
+  <div class="part wrap" id="part-enforcement"><p class="part-label"><span>C</span> Enforcement logs and event tests</p></div>
+
+  <section class="chapter chapter-wide wrap" id="deseffect" aria-labelledby="dx-h">
+    <div class="ch-text">
+      <h2 id="dx-h">Sales after blacklistings</h2>
+      <p class="finding" id="dx-sub"></p>
+      <p class="finding" id="dx-pay"></p>
+      <p class="finding">A wave is a month in which a country had a group of new listings. Each wave is marked
+        on the monthly chart on <a href="index.html#enforce">Findings</a>. The table below gives a summary.</p>
+      <p class="aside" id="dx-note"></p>
+      <p class="aside">Payment channels are banks, payment and processing firms, brokers, crypto exchanges
+        and crypto or stablecoin issuers. We classify them by name. All other organisations count as trading and other
+        firms. Sber Vostok (Kazakhstan) counts as a payment channel only because its name shows that it belongs to the
+        Sberbank group. A wave with at least one payment channel is a payment-channel wave.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">From September 2022 · listed exports to Russia, recorded by the exporting country · filters do not apply</p>
+      <div class="table-wrap"><table class="supertable" id="dx-table"></table></div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="events" aria-labelledby="ev-h">
+    <div class="ch-text">
+      <h2 id="ev-h">Sanctions events, 2023–2026</h2>
+      <p class="finding" id="ev-sub"></p>
+      <p class="finding">Each sanctions event has the same test. We compare average monthly sales in the six
+        months after the event with the six months before. The month of the event is left out. The table then gives
+        three checks: whether sales of battlefield goods fell, whether trade moved to other codes under the same HS4
+        heading, and whether trade moved to other countries.</p>
+      <p class="aside">An event aimed at one country is compared with the other two countries. An event
+        that applied to all three countries is compared with EU sales to Türkiye, the UAE, Georgia and Azerbaijan. Where
+        sales were under $50k a month before the event, the change is given in dollars. Other things also change in the
+        same months, so a fall after an event does not prove that the event caused it. Kazakhstan's figures for 2024
+        come from its statistics bureau, because Comtrade has only January and February. Events aimed at one country
+        also appear on the monthly chart on <a href="index.html#enforce">Findings</a>.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">All 49 codes · current US dollars · filters do not apply</p>
+      <div class="table-wrap"><table class="supertable" id="ev-table"></table></div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="responses" aria-labelledby="resp-h">
+    <div class="ch-text">
+      <h2 id="resp-h">What the governments said and did</h2>
+      <p class="finding" id="resp-sub"></p>
+      <p class="finding">Each row is an action or statement about sanctions by a government, central bank
+        or bank in Kazakhstan, Kyrgyzstan or Uzbekistan. Each row is also marked on the "own government, banks" row of
+        the monthly chart on <a href="index.html#enforce">Findings</a>. The last column gives the test used in that
+        chart: sales in the six months after the step compared with the six months before, minus the same change for
+        the other two countries.</p>
+      <p class="aside">The sources are news reports of official statements. One measure is known only from a
+        report by Ukrainian intelligence, and the table marks it. The record is a selection of cases, so "first" means
+        the first case in this record. A change in sales after a statement does not prove that the statement caused it.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">Kazakhstan, Kyrgyzstan and Uzbekistan · from January 2022 · listed exports to Russia in current US dollars, each row on its own scale</p>
+      <div class="table-wrap"><table class="supertable" id="resp-table"></table></div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-wide wrap" id="designations" aria-labelledby="des-h">
+    <div class="ch-text">
+      <h2 id="des-h">Blacklisted organisations</h2>
+      <p class="finding" id="des-sub"></p>
+      <p class="finding">Each month with a blacklisting is marked on the "US, UK, EU steps" row of the monthly
+        chart on <a href="index.html#enforce">Findings</a>. The list below gives every organisation.</p>
+      <p class="aside">Source: OpenSanctions (CC BY-NC 4.0), which collects the US Treasury list (OFAC),
+        the US trade list with the BIS Entity List, the EU financial sanctions list and the UK sanctions list. Only
+        listings under Russia-related programmes are used, so terrorism and Global Magnitsky listings are left out. An
+        organisation is included only if Kazakhstan, Kyrgyzstan or Uzbekistan make up at least half of the countries on
+        its entry. For example, a Russian bank with a branch in Kazakhstan is left out. The list below gives any other
+        countries. The OFAC file has no listing date, so for OFAC entries (hollow dots) the date is the day
+        OpenSanctions first saw the entry. Where we can check, this date is within a few days of the listing. The EU
+        file does not include Annex IV, the EU list of companies under export controls, so the count of EU listings is
+        too low.</p>
+    </div>
+    <div class="ch-figure">
+      <p class="scope">Organisations in Kazakhstan, Kyrgyzstan and Uzbekistan · from 24 February 2022 · filters do not apply</p>
+      <details class="table-view" open><summary>Show the list</summary><div id="des-table"></div></details>
+    </div>
+  </section>
+
+  <div class="part wrap" id="part-check"><p class="part-label"><span>D</span> Cross-checks</p></div>
+
+  <section class="chapter chapter-wide wrap" id="checks" aria-labelledby="xc-h">
+    <div class="ch-text">
+      <h2 id="xc-h">Our numbers agree with published numbers that measure the same thing</h2>
+      <p class="finding">The table puts our figures next to published figures. Our figures always use all 49 codes in current US dollars. The filters do not apply.</p>
+    </div>
+    <div class="ch-figure">
+      <div class="table-wrap"><table class="xc" id="xc-table"></table></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p id="built"></p>
+  <p><a href="https://github.com/dumaaan/russia-trade-tracking">Code and data on GitHub</a></p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+<script src="data.js?v=1.29"></script>
+<script src="app.js?v=2.0"></script>
+</body>
+</html>
