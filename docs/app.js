@@ -775,7 +775,7 @@
       [`Exported by the three to Russia, on record, ${yr}`, usd(toRu)],
       excess > 0 ? [`EU shipments missing from their import records, 2022–${yr} in total, beyond the pre-war gap`, usd(excess)] : null,
       cnGap ? [`China's shipments missing the same way, ${yr}`, usd(cnGap)] : null,
-      kg ? [h("span", {}, [`Through Kyrgyzstan, ${yr}: on record, and the ceiling if every missing arrival went on (`, h("a", { href: "#estimate", text: "Chapter 4" }), `)`]), `${usd(kg[0])} – ${usd(kg[1])}`] : null,
+      kg ? [h("span", {}, [`Through Kyrgyzstan, ${yr}: on record, and the ceiling if every missing arrival went on (`, h("a", { href: "#estimate", text: "Section 4" }), `)`]), `${usd(kg[0])} – ${usd(kg[1])}`] : null,
     ].filter(Boolean);
     if (note) note.replaceChildren(
       h("p", { text: lede }),
@@ -1692,8 +1692,9 @@
       document.getElementById("est-note").replaceChildren(
         "Source of the Russian customs data: ",
         h("a", { href: S.source, target: "_blank", rel: "noopener", text: "KSE, “Challenges of Export Controls Enforcement” (January 2024), Appendix 3" }),
-        ". KSE states that these records do not include all trade inside the EAEU, so they cannot measure the physical movement of goods through Kazakhstan or Kyrgyzstan. " +
-        "The missing imports come from the mirror checks (Tests & evidence). Kazakhstan has no import data for 2022, so it has no ceiling for that year. The ceiling assumes that every missing shipment went on to Russia. Some shipments may have stayed in the country without a record, so the true value is below the ceiling. " +
+        ". KSE states that these records do not include all trade inside the EAEU, so they cannot measure the physical movement of goods through Kazakhstan or Kyrgyzstan. The missing imports come from the ",
+        h("a", { href: "methods.html#mirror", text: "mirror checks" }),
+        ". Kazakhstan has no import data for 2022, so it has no ceiling for that year. The ceiling assumes that every missing shipment went on to Russia. Some shipments may have stayed in the country without a record, so the true value is below the ceiling. " +
         "Uzbekistan's ceiling is high because its recorded imports from China fell far below its pre-war ratio, which was above 100%. Part of this fall may come from a change in how Uzbekistan records the country of origin. ",
         ...(() => {
           // Hong Kong is not a leg of the ceiling: its largest year to one country, as a known gap.
@@ -2099,9 +2100,14 @@
       for (const [d, m, y, v] of M.rows) if (d === "KZ" && y === ky) ex[m] = v;
       const diff = members.filter((m) => ex[m] != null && I[`${m}|${ky}`] != null).map((m) => ({ m, e: ex[m], i: I[`${m}|${ky}`] }));
       const less = diff.sort((a, b) => (b.e - b.i) - (a.e - a.i))[0], more = [...diff].sort((a, b) => (b.i - b.e) - (a.i - a.e))[0];
-      document.getElementById("mem-origin").textContent = less && more && isFinite(ky)
-        ? `The importers' records cannot be compared with EU records for each member state. Importers record goods by the country where the goods were made. The EU records goods by the member state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} of imports from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. Tests & evidence compares the two records for the EU as a whole. At that level, the shipping state does not matter.`
-        : "";
+      const mo = document.getElementById("mem-origin");
+      if (less && more && isFinite(ky)) {
+        mo.replaceChildren(
+          `The importers' records cannot be compared with EU records for each member state. Importers record goods by the country where the goods were made. The EU records goods by the member state that shipped them. In ${ky} Kazakhstan recorded ${usd(less.i)} of imports from ${PN(less.m)}, which shipped ${usd(less.e)}, and ${usd(more.i)} from ${PN(more.m)}, which shipped ${usd(more.e)}. The `,
+          h("a", { href: "methods.html#mirror", text: "mirror checks" }),
+          ` compare the two records for the EU as a whole. At that level, the shipping state does not matter.`
+        );
+      } else mo.textContent = "";
     }
 
     // A supertable with sparklines: one row a member state, grouped (totals, border states, the rest) and
@@ -2326,7 +2332,7 @@
       document.getElementById("dx-note").textContent =
         `Waves that are close together share months, so they are not independent tests. Other events, such as the EU ban of April 2026, also fall in the same periods. ` +
         `Uzbekistan's sales to Russia fell in most months, so the effect of its waves cannot be separated from the general fall. Months with sales under $${X.min_base / 1000}k a month before the wave are left out. ` +
-        `Sales to Russia come from the exporting country's records, so they are a lower limit. The listings are the ones in the list above.`;
+        `Sales to Russia come from the exporting country's records, so they are a lower limit. The listings are the ones in the list below.`;
     }
     // The strip of waves is now the first row of each country in the Part 4 opener (enforcementTimeline).
     // the table
@@ -2987,7 +2993,7 @@
     set("scope-sup", [goods, money, "one log scale for all three"]);
     set("scope-mirror", [goods, `pre-war ratio: ${baseLabel()}`]);
     set("scope-ctl", [goods, `pre-war share: ${baseLabel()}`]);
-    set("scope-exc", ["All 49 codes (goods and price filters do not apply)", `against the ${baseLabel()}`, "one log scale"]);
+    set("scope-exc", ["All 49 codes (goods filter does not apply)", `against the ${baseLabel()}`, "one log scale"]);
     set("scope-tiers", ["Each tier separately (goods filter does not apply)", money, base]);
     set("scope-goods", [goods, money, base]);
   }
@@ -3018,8 +3024,8 @@
   function renderFiltered() {
     const fn = document.getElementById("f-note");
     if (fn) fn.textContent = has("f-prices")
-      ? `The filters apply to every chart below. Prices: ${state.prices === "real" ? `${state.currency === "EUR" ? "euro-area HICP" : "US consumer prices (CPI-U)"}, ${REF_YEAR} = 100` : "as recorded each year"}.`
-      : "Applies to the mirror-check and share-of-trade charts below (ratios do not depend on currency or inflation).";
+      ? `Applies to the trade charts below (the goods filter does not apply to Tier by tier). Prices: ${state.prices === "real" ? `${state.currency === "EUR" ? "euro-area HICP" : "US consumer prices (CPI-U)"}, ${REF_YEAR} = 100` : "as recorded each year"}.`
+      : "Applies to the mirror-check and control charts below (only the baseline filter applies to the similar-goods test).";
     scopes();
     renderPresent(false);
   }
